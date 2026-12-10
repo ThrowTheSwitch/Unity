@@ -418,7 +418,7 @@ Unity handles test failures via `setjmp`/`longjmp` pair by default. As mentioned
 
 `UNITY_TEST_PROTECT` is used as an `if` statement expression, and has to evaluate to `true` on the first call (when saving stack environment with `setjmp`), and to `false` when it returns as a result of a `TEST_ABORT` (when restoring the stack environment with `longjmp`).
 
-Whenever an assert macro fails, `TEST_ABORT` is used to restore the stack environment previously set by `TEST_PROTECT`. This part may be overriden with `UNITY_TEST_ABORT`, e.g. if custom failure handling is needed.
+Whenever an assert macro fails, `TEST_ABORT` is used to restore the stack environment previously set by `TEST_PROTECT`. This part may be overridden with `UNITY_TEST_ABORT`, e.g. if custom failure handling is needed.
 
 _Example 1:_
 
