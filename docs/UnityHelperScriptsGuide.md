@@ -410,7 +410,7 @@ TEST_CASE(4, 6, 30)
 
 ##### `TEST_MATRIX`
 
-Test matix is an advanced generator. It single call can be converted to zero,
+Test matrix is an advanced generator. It single call can be converted to zero,
 one or few `TEST_CASE` equivalent commands.
 
 That generator will create tests for all combinations of the provided list. Each argument has to be given as a list of one or more elements in the format `[<parm1>, <param2>, ..., <paramN-1>, <paramN>]`.
