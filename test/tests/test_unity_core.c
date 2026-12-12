@@ -189,6 +189,38 @@ void testFail(void)
     VERIFY_FAILS_END
 }
 
+void testFailureMessageDistinguishesLiteralEscape(void)
+{
+#ifndef USING_OUTPUT_SPY
+    TEST_IGNORE();
+#else
+    const char* file = Unity.TestFile;
+    const char* name = Unity.CurrentTestName;
+    int control_escaped;
+    int backslash_escaped;
+    Unity.TestFile = "file.c";
+    Unity.CurrentTestName = "test";
+
+    EXPECT_ABORT_BEGIN
+    TEST_FAIL_MESSAGE("\x01");
+    VERIFY_FAILS_END
+    control_escaped = strstr(getBufferPutcharSpy(), ":FAIL:\\x01") != NULL;
+
+    EXPECT_ABORT_BEGIN
+    TEST_FAIL_MESSAGE("\\x01");
+    VERIFY_FAILS_END
+    backslash_escaped = strstr(getBufferPutcharSpy(), ":FAIL:\\\\x01") != NULL;
+
+    Unity.TestFile = file;
+    Unity.CurrentTestName = name;
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_TRUE(control_escaped);
+        TEST_ASSERT_TRUE(backslash_escaped);
+    }
+#endif
+}
+
 void testIsNull(void)
 {
     char* ptr1 = NULL;
