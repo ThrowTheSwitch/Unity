@@ -144,7 +144,7 @@ static UNITY_UINT UnityPrintAnsiEscapeString(const char* string)
 #endif
 
 /*-----------------------------------------------*/
-void UnityPrint(const char* string)
+static void UnityPrintString(const char* string, int escape_backslashes)
 {
     const char* pch = string;
 
@@ -160,10 +160,23 @@ void UnityPrint(const char* string)
                 continue;
             }
 #endif
-            UnityPrintChar(pch);
+            if (escape_backslashes && (*pch == '\\'))
+            {
+                UNITY_OUTPUT_CHAR('\\');
+                UNITY_OUTPUT_CHAR('\\');
+            }
+            else
+            {
+                UnityPrintChar(pch);
+            }
             pch++;
         }
     }
+}
+
+void UnityPrint(const char* string)
+{
+    UnityPrintString(string, 0);
 }
 /*-----------------------------------------------*/
 void UnityPrintLen(const char* string, const UNITY_UINT32 length)
@@ -657,7 +670,7 @@ static void UnityAddMsgIfSpecified(const char* msg)
     if (msg)
     {
         UnityPrint(UnityStrSpacer);
-        UnityPrint(msg);
+        UnityPrintString(msg, 1);
     }
 }
 
