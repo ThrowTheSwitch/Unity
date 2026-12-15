@@ -15,6 +15,17 @@
 #include "CException.h"
 #endif
 
+/* If parameterized tests are not in use, let's make sure we can still compile other tests */
+#ifndef TEST_CASE
+  #define TEST_CASE(...)
+#endif
+#ifndef TEST_RANGE
+  #define TEST_RANGE(...)
+#endif
+#ifndef TEST_MATRIX
+  #define TEST_MATRIX(...)
+#endif
+
 /* Notes about prefixes:
    test     - normal default prefix. these are "always run" tests for this procedure
    spec     - normal default prefix. required to run default setup/teardown calls.

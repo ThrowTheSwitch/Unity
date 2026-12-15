@@ -100,6 +100,17 @@ module RakefileHelpers
     end
   end
 
+  # Normalize a defines value that may be a simple Array or Ceedling's advanced
+  # per-file Hash format ({'*' => [DEF], 'file.c' => [OTHER]}).  Returns a flat
+  # Array of define strings in both cases.
+  def normalize_defines(d)
+    case d
+    when Array then d.flatten.compact.select { |v| v.is_a?(String) }
+    when Hash  then d.values.flatten.compact.select { |v| v.is_a?(String) }
+    else       []
+    end
+  end
+
   def build_command_string(hash, values, defines = nil)
 
     # Replace named and numbered slots
@@ -111,7 +122,7 @@ module RakefileHelpers
           all_paths.each { |f| args << arg.gsub('${5}', f) }
 
         elsif arg.include? '${6}'
-          [ $cfg[:defines][:test], $cfg.dig(:unity, :defines), defines ].flatten.uniq.compact.each { |f| args << arg.gsub('${6}', f) }
+          (normalize_defines($cfg[:defines][:test]) + normalize_defines($cfg.dig(:unity, :defines)) + (defines || [])).uniq.compact.each { |f| args << arg.gsub('${6}', f) }
 
         elsif arg.include? ': COLLECTION_PATHS_TEST_TOOLCHAIN_INCLUDE'
           pattern = arg.gsub(': COLLECTION_PATHS_TEST_TOOLCHAIN_INCLUDE','')
@@ -127,7 +138,7 @@ module RakefileHelpers
 
         elsif arg.include? ': COLLECTION_DEFINES_TEST_AND_VENDOR'
           pattern = arg.gsub(': COLLECTION_DEFINES_TEST_AND_VENDOR','')
-          [ $cfg[:defines][:test], $cfg.dig(:unity, :defines), defines ].flatten.uniq.compact.each do |f|
+          (normalize_defines($cfg[:defines][:test]) + normalize_defines($cfg.dig(:unity, :defines)) + (defines || [])).uniq.compact.each do |f|
             args << pattern.gsub(/\$/,f)
           end
 
