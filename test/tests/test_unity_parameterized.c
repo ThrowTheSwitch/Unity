@@ -287,11 +287,55 @@ void test_StringsAndNumbersMatrices(const char* str, float number)
 
 TEST_MATRIX(
   [ENUM_A, ENUM_4, ENUM_C],
-  [test_arr[0], 7.8f, test_arr[2]],
+  [test_i_arr[0], 7, test_i_arr[2]],
   ['a', 'f', '[', ']', '\'', '"'],
 )
-void test_EnumCharAndArrayMatrices(test_enum_t e, float n, char c)
+void test_EnumCharAndArrayMatrices(test_enum_t e, int n, char c)
 {
+  static unsigned enum_idx = 0;
+  static const test_enum_t exp_enum[3] = {
+    ENUM_A, ENUM_4, ENUM_C,
+  };
+
+  static unsigned int_idx = 0;
+  int exp_int[3] = {0};
+  exp_int[0] = test_i_arr[0];
+  exp_int[1] = 7;
+  exp_int[2] = test_i_arr[2];
+
+  static unsigned char_idx = 0;
+  static const test_enum_t exp_char[] = {
+    'a', 'f', '[', ']', '\'', '"'
+  };
+
+  TEST_ASSERT_EQUAL_INT(exp_enum[enum_idx], e);
+  TEST_ASSERT_EQUAL_INT(exp_int[int_idx], n);
+  TEST_ASSERT_EQUAL_CHAR(exp_char[char_idx], c);
+
+  char_idx = (char_idx + 1) % 6;
+  if (char_idx == 0)
+  {
+    int_idx = (int_idx + 1) % 3;
+    if (int_idx == 0)
+    {
+      enum_idx = (enum_idx + 1) % 3;
+    }
+  }
+}
+
+TEST_MATRIX(
+  [ENUM_A, ENUM_4, ENUM_C],
+  [test_f_arr[0], 7.8f, test_f_arr[2]],
+  ['a', 'f', '[', ']', '\'', '"'],
+)
+void test_FloatArrayMatrices(test_enum_t e, float n, char c)
+{
+#ifdef UNITY_EXCLUDE_FLOAT
+    (void)e;
+    (void)n;
+    (void)c;
+    TEST_IGNORE();
+#else
   static unsigned enum_idx = 0;
   static const test_enum_t exp_enum[3] = {
     ENUM_A, ENUM_4, ENUM_C,
@@ -299,9 +343,9 @@ void test_EnumCharAndArrayMatrices(test_enum_t e, float n, char c)
 
   static unsigned float_idx = 0;
   float exp_float[3] = {0};
-  exp_float[0] = test_arr[0];
+  exp_float[0] = test_f_arr[0];
   exp_float[1] = 7.8f;
-  exp_float[2] = test_arr[2];
+  exp_float[2] = test_f_arr[2];
 
   static unsigned char_idx = 0;
   static const test_enum_t exp_char[] = {
@@ -321,4 +365,5 @@ void test_EnumCharAndArrayMatrices(test_enum_t e, float n, char c)
       enum_idx = (enum_idx + 1) % 3;
     }
   }
+#endif
 }

@@ -122,6 +122,7 @@
     :arguments: []
   :gcov_summary:
     :name: gcov_summary
+    :optional: true
     :executable: xcrun llvm-cov
     :arguments:
      - "gcov"
@@ -133,6 +134,7 @@
     :version: --version
   :gcov_report:
     :name: gcov_report
+    :optional: true
     :executable: xcrun llvm-cov
     :arguments:
      - "gcov"

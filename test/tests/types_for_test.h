@@ -14,7 +14,13 @@ typedef enum {
     ENUM_4,
 } test_enum_t;
 
-static const float test_arr[] = {
+static const int test_i_arr[] = {
+    1,
+    2,
+    3,
+};
+
+static const float test_f_arr[] = {
     1.2f,
     2.3f,
     3.4f,
