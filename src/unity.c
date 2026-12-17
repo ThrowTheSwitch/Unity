@@ -13,10 +13,6 @@
 #define UNITY_PROGMEM
 #endif
 
-/* If omitted from header, declare overrideable prototypes here so they're ready for use */
-#ifdef UNITY_OMIT_OUTPUT_CHAR_HEADER_DECLARATION
-void UNITY_OUTPUT_CHAR(int);
-#endif
 
 /* Helpful macros for us to use here in Assert functions */
 #define UNITY_FAIL_AND_BAIL         do { Unity.CurrentTestFailed  = 1; UNITY_OUTPUT_FLUSH(); TEST_ABORT(); } while (0)
@@ -99,25 +95,25 @@ static void UnityPrintChar(const char* pch)
     /* printable characters plus CR & LF are printed */
     if (isPrintable)
     {
-        UNITY_OUTPUT_CHAR(*pch);
+        UNITY_OUTPUT_CHAR_W(*pch);
     }
     /* write escaped carriage returns */
     else if (*pch == 13)
     {
-        UNITY_OUTPUT_CHAR('\\');
-        UNITY_OUTPUT_CHAR('r');
+        UNITY_OUTPUT_CHAR_W('\\');
+        UNITY_OUTPUT_CHAR_W('r');
     }
     /* write escaped line feeds */
     else if (*pch == 10)
     {
-        UNITY_OUTPUT_CHAR('\\');
-        UNITY_OUTPUT_CHAR('n');
+        UNITY_OUTPUT_CHAR_W('\\');
+        UNITY_OUTPUT_CHAR_W('n');
     }
     /* unprintable characters are shown as codes */
     else
     {
-        UNITY_OUTPUT_CHAR('\\');
-        UNITY_OUTPUT_CHAR('x');
+        UNITY_OUTPUT_CHAR_W('\\');
+        UNITY_OUTPUT_CHAR_W('x');
         UnityPrintNumberHex((UNITY_UINT)*pch, 2);
     }
 }
@@ -132,11 +128,11 @@ static UNITY_UINT UnityPrintAnsiEscapeString(const char* string)
 
     while (*pch && (*pch != 'm'))
     {
-        UNITY_OUTPUT_CHAR(*pch);
+        UNITY_OUTPUT_CHAR_W(*pch);
         pch++;
         count++;
     }
-    UNITY_OUTPUT_CHAR('m');
+    UNITY_OUTPUT_CHAR_W('m');
     count++;
 
     return count;
@@ -177,25 +173,25 @@ void UnityPrintLen(const char* string, const UNITY_UINT32 length)
             /* printable characters plus CR & LF are printed */
             if ((*pch <= 126) && (*pch >= 32))
             {
-                UNITY_OUTPUT_CHAR(*pch);
+                UNITY_OUTPUT_CHAR_W(*pch);
             }
             /* write escaped carriage returns */
             else if (*pch == 13)
             {
-                UNITY_OUTPUT_CHAR('\\');
-                UNITY_OUTPUT_CHAR('r');
+                UNITY_OUTPUT_CHAR_W('\\');
+                UNITY_OUTPUT_CHAR_W('r');
             }
             /* write escaped line feeds */
             else if (*pch == 10)
             {
-                UNITY_OUTPUT_CHAR('\\');
-                UNITY_OUTPUT_CHAR('n');
+                UNITY_OUTPUT_CHAR_W('\\');
+                UNITY_OUTPUT_CHAR_W('n');
             }
             /* unprintable characters are shown as codes */
             else
             {
-                UNITY_OUTPUT_CHAR('\\');
-                UNITY_OUTPUT_CHAR('x');
+                UNITY_OUTPUT_CHAR_W('\\');
+                UNITY_OUTPUT_CHAR_W('x');
                 UnityPrintNumberHex((UNITY_UINT)*pch, 2);
             }
             pch++;
@@ -209,31 +205,31 @@ void UnityPrintIntNumberByStyle(const UNITY_INT number, const UNITY_DISPLAY_STYL
     if (style == UNITY_DISPLAY_STYLE_CHAR)
     {
         /* printable characters plus CR & LF are printed */
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
         if ((number <= 126) && (number >= 32))
         {
-            UNITY_OUTPUT_CHAR((int)number);
+            UNITY_OUTPUT_CHAR_W((int)number);
         }
         /* write escaped carriage returns */
         else if (number == 13)
         {
-            UNITY_OUTPUT_CHAR('\\');
-            UNITY_OUTPUT_CHAR('r');
+            UNITY_OUTPUT_CHAR_W('\\');
+            UNITY_OUTPUT_CHAR_W('r');
         }
         /* write escaped line feeds */
         else if (number == 10)
         {
-            UNITY_OUTPUT_CHAR('\\');
-            UNITY_OUTPUT_CHAR('n');
+            UNITY_OUTPUT_CHAR_W('\\');
+            UNITY_OUTPUT_CHAR_W('n');
         }
         /* unprintable characters are shown as codes */
         else
         {
-            UNITY_OUTPUT_CHAR('\\');
-            UNITY_OUTPUT_CHAR('x');
+            UNITY_OUTPUT_CHAR_W('\\');
+            UNITY_OUTPUT_CHAR_W('x');
             UnityPrintNumberHex((UNITY_UINT)number, 2);
         }
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
     }
     else if ((style & UNITY_DISPLAY_RANGE_INT) == UNITY_DISPLAY_RANGE_INT)
     {
@@ -245,8 +241,8 @@ void UnityPrintIntNumberByStyle(const UNITY_INT number, const UNITY_DISPLAY_STYL
     }
     else
     {
-        UNITY_OUTPUT_CHAR('0');
-        UNITY_OUTPUT_CHAR('x');
+        UNITY_OUTPUT_CHAR_W('0');
+        UNITY_OUTPUT_CHAR_W('x');
         UnityPrintNumberHex((UNITY_UINT)number, (char)((style & 0xF) * 2));
     }
 }
@@ -259,8 +255,8 @@ void UnityPrintUintNumberByStyle(const UNITY_UINT number, const UNITY_DISPLAY_ST
     }
     else
     {
-        UNITY_OUTPUT_CHAR('0');
-        UNITY_OUTPUT_CHAR('x');
+        UNITY_OUTPUT_CHAR_W('0');
+        UNITY_OUTPUT_CHAR_W('x');
         UnityPrintNumberHex((UNITY_UINT)number, (char)((style & 0xF) * 2));
     }
 }
@@ -273,7 +269,7 @@ void UnityPrintNumber(const UNITY_INT number_to_print)
     if (number_to_print < 0)
     {
         /* A negative number, including MIN negative */
-        UNITY_OUTPUT_CHAR('-');
+        UNITY_OUTPUT_CHAR_W('-');
         number = (~number) + 1;
     }
     UnityPrintNumberUnsigned(number);
@@ -294,7 +290,7 @@ void UnityPrintNumberUnsigned(const UNITY_UINT number)
     /* now mod and print, then divide divisor */
     do
     {
-        UNITY_OUTPUT_CHAR((char)('0' + (number / divisor % 10)));
+        UNITY_OUTPUT_CHAR_W((char)('0' + (number / divisor % 10)));
         divisor /= 10;
     } while (divisor > 0);
 }
@@ -316,11 +312,11 @@ void UnityPrintNumberHex(const UNITY_UINT number, const char nibbles_to_print)
         nibble = (int)(number >> (nibbles * 4)) & 0x0F;
         if (nibble <= 9)
         {
-            UNITY_OUTPUT_CHAR((char)('0' + nibble));
+            UNITY_OUTPUT_CHAR_W((char)('0' + nibble));
         }
         else
         {
-            UNITY_OUTPUT_CHAR((char)('A' - 10 + nibble));
+            UNITY_OUTPUT_CHAR_W((char)('A' - 10 + nibble));
         }
     }
 }
@@ -337,16 +333,16 @@ void UnityPrintMask(const UNITY_UINT mask, const UNITY_UINT number)
         {
             if (current_bit & number)
             {
-                UNITY_OUTPUT_CHAR('1');
+                UNITY_OUTPUT_CHAR_W('1');
             }
             else
             {
-                UNITY_OUTPUT_CHAR('0');
+                UNITY_OUTPUT_CHAR_W('0');
             }
         }
         else
         {
-            UNITY_OUTPUT_CHAR('X');
+            UNITY_OUTPUT_CHAR_W('X');
         }
         current_bit = current_bit >> 1;
     }
@@ -408,7 +404,7 @@ void UnityPrintFloat(const UNITY_DOUBLE input_number)
 
         if (number < 0.0f)
         {
-            UNITY_OUTPUT_CHAR('-');
+            UNITY_OUTPUT_CHAR_W('-');
             number = -number;
         }
         /*
@@ -497,24 +493,24 @@ void UnityPrintFloat(const UNITY_DOUBLE input_number)
         {
             if (digits == decimals)
             {
-                UNITY_OUTPUT_CHAR('.');
+                UNITY_OUTPUT_CHAR_W('.');
             }
-            UNITY_OUTPUT_CHAR(buf[--digits]);
+            UNITY_OUTPUT_CHAR_W(buf[--digits]);
         }
 
         /* print exponent if needed */
         if (exponent != 0)
         {
-            UNITY_OUTPUT_CHAR('e');
+            UNITY_OUTPUT_CHAR_W('e');
 
             if (exponent < 0)
             {
-                UNITY_OUTPUT_CHAR('-');
+                UNITY_OUTPUT_CHAR_W('-');
                 exponent = -exponent;
             }
             else
             {
-                UNITY_OUTPUT_CHAR('+');
+                UNITY_OUTPUT_CHAR_W('+');
             }
 
             digits = 0;
@@ -525,7 +521,7 @@ void UnityPrintFloat(const UNITY_DOUBLE input_number)
             }
             while (digits > 0)
             {
-                UNITY_OUTPUT_CHAR(buf[--digits]);
+                UNITY_OUTPUT_CHAR_W(buf[--digits]);
             }
         }
     }
@@ -536,40 +532,40 @@ void UnityPrintFloat(const UNITY_DOUBLE input_number)
 static void UnityTestResultsBegin(const char* file, const UNITY_LINE_TYPE line)
 {
 #ifdef UNITY_OUTPUT_FOR_ECLIPSE
-    UNITY_OUTPUT_CHAR('(');
+    UNITY_OUTPUT_CHAR_W('(');
     UnityPrint(file);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
     UnityPrintNumber((UNITY_INT)line);
-    UNITY_OUTPUT_CHAR(')');
-    UNITY_OUTPUT_CHAR(' ');
+    UNITY_OUTPUT_CHAR_W(')');
+    UNITY_OUTPUT_CHAR_W(' ');
     UnityPrint(Unity.CurrentTestName);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
 #else
 #ifdef UNITY_OUTPUT_FOR_IAR_WORKBENCH
     UnityPrint("<SRCREF line=");
     UnityPrintNumber((UNITY_INT)line);
     UnityPrint(" file=\"");
     UnityPrint(file);
-    UNITY_OUTPUT_CHAR('"');
-    UNITY_OUTPUT_CHAR('>');
+    UNITY_OUTPUT_CHAR_W('"');
+    UNITY_OUTPUT_CHAR_W('>');
     UnityPrint(Unity.CurrentTestName);
     UnityPrint("</SRCREF> ");
 #else
 #ifdef UNITY_OUTPUT_FOR_QT_CREATOR
     UnityPrint("file://");
     UnityPrint(file);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
     UnityPrintNumber((UNITY_INT)line);
-    UNITY_OUTPUT_CHAR(' ');
+    UNITY_OUTPUT_CHAR_W(' ');
     UnityPrint(Unity.CurrentTestName);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
 #else
     UnityPrint(file);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
     UnityPrintNumber((UNITY_INT)line);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
     UnityPrint(Unity.CurrentTestName);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
 #endif
 #endif
 #endif
@@ -580,7 +576,7 @@ static void UnityTestResultsFailBegin(const UNITY_LINE_TYPE line)
 {
     UnityTestResultsBegin(Unity.TestFile, line);
     UnityPrint(UnityStrFail);
-    UNITY_OUTPUT_CHAR(':');
+    UNITY_OUTPUT_CHAR_W(':');
 }
 
 /*-----------------------------------------------*/
@@ -627,7 +623,7 @@ static void UnityAddMsgIfSpecified(const char* msg)
             UnityPrint(UnityStrSpacer);
             if ((label[0] == '#') && (label[1] != 0)) {
                 UnityPrint(label + 2);
-                UNITY_OUTPUT_CHAR(' ');
+                UNITY_OUTPUT_CHAR_W(' ');
                 if ((label[1] & UNITY_DISPLAY_RANGE_INT) == UNITY_DISPLAY_RANGE_INT) {
                     UnityPrintIntNumberByStyle((UNITY_INT)Unity.CurrentDetailStackValues[c], label[1]);
                 } else {
@@ -635,7 +631,7 @@ static void UnityAddMsgIfSpecified(const char* msg)
                 }
             } else if (Unity.CurrentDetailStackValues[c] != 0){
                 UnityPrint(label);
-                UNITY_OUTPUT_CHAR(' ');
+                UNITY_OUTPUT_CHAR_W(' ');
                 UnityPrint((const char*)Unity.CurrentDetailStackValues[c]);
             }
         }
@@ -681,9 +677,9 @@ static void UnityPrintExpectedAndActualStrings(const char* expected, const char*
     UnityPrint(UnityStrExpected);
     if (expected != NULL)
     {
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
         UnityPrint(expected);
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
     }
     else
     {
@@ -692,9 +688,9 @@ static void UnityPrintExpectedAndActualStrings(const char* expected, const char*
     UnityPrint(UnityStrWas);
     if (actual != NULL)
     {
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
         UnityPrint(actual);
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
     }
     else
     {
@@ -712,9 +708,9 @@ static void UnityPrintExpectedAndActualStringsLen(const char* expected,
     UnityPrint(UnityStrExpected);
     if (expected != NULL)
     {
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
         UnityPrintLen(expected, length);
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
     }
     else
     {
@@ -723,9 +719,9 @@ static void UnityPrintExpectedAndActualStringsLen(const char* expected,
     UnityPrint(UnityStrWas);
     if (actual != NULL)
     {
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
         UnityPrintLen(actual, length);
-        UNITY_OUTPUT_CHAR('\'');
+        UNITY_OUTPUT_CHAR_W('\'');
     }
     else
     {
@@ -2346,8 +2342,8 @@ static void UnityPrintFVA(const char* format, va_list va)
                                 UNITY_UINT number;
                                 UNITY_EXTRACT_ARG(UNITY_UINT, number, length_mod, va, unsigned int);
                                 const UNITY_UINT mask = (UNITY_UINT)0 - (UNITY_UINT)1;
-                                UNITY_OUTPUT_CHAR('0');
-                                UNITY_OUTPUT_CHAR('b');
+                                UNITY_OUTPUT_CHAR_W('0');
+                                UNITY_OUTPUT_CHAR_W('b');
                                 UnityPrintMask(mask, number);
                                 break;
                             }
@@ -2356,8 +2352,8 @@ static void UnityPrintFVA(const char* format, va_list va)
                             {
                                 UNITY_UINT number;
                                 UNITY_EXTRACT_ARG(UNITY_UINT, number, length_mod, va, unsigned int);
-                                UNITY_OUTPUT_CHAR('0');
-                                UNITY_OUTPUT_CHAR('x');
+                                UNITY_OUTPUT_CHAR_W('0');
+                                UNITY_OUTPUT_CHAR_W('x');
                                 UnityPrintNumberHex(number, UNITY_MAX_NIBBLES);
                                 break;
                             }
@@ -2371,8 +2367,8 @@ static void UnityPrintFVA(const char* format, va_list va)
                                     nibbles_to_print = 16;
                                 }
                                 UNITY_EXTRACT_ARG(UNITY_UINT, number, length_mod, va, unsigned int);
-                                UNITY_OUTPUT_CHAR('0');
-                                UNITY_OUTPUT_CHAR('x');
+                                UNITY_OUTPUT_CHAR_W('0');
+                                UNITY_OUTPUT_CHAR_W('x');
                                 UnityPrintNumberHex((UNITY_UINT)number, nibbles_to_print);
                                 break;
                             }
@@ -2396,7 +2392,7 @@ static void UnityPrintFVA(const char* format, va_list va)
                         default:
                             {
                                 /* print the unknown format character */
-                                UNITY_OUTPUT_CHAR('%');
+                                UNITY_OUTPUT_CHAR_W('%');
                                 UnityPrintChar(pch);
                                 break;
                             }
@@ -2467,8 +2463,8 @@ void UnityIgnore(const char* msg, const UNITY_LINE_TYPE line)
     UnityPrint(UnityStrIgnore);
     if (msg != NULL)
     {
-        UNITY_OUTPUT_CHAR(':');
-        UNITY_OUTPUT_CHAR(' ');
+        UNITY_OUTPUT_CHAR_W(':');
+        UNITY_OUTPUT_CHAR_W(' ');
         UnityPrint(msg);
     }
     UNITY_IGNORE_AND_BAIL;
@@ -2481,8 +2477,8 @@ void UnityMessage(const char* msg, const UNITY_LINE_TYPE line)
     UnityPrint("INFO");
     if (msg != NULL)
     {
-      UNITY_OUTPUT_CHAR(':');
-      UNITY_OUTPUT_CHAR(' ');
+      UNITY_OUTPUT_CHAR_W(':');
+      UNITY_OUTPUT_CHAR_W(' ');
       UnityPrint(msg);
     }
     UNITY_PRINT_EOL();
@@ -2561,7 +2557,7 @@ int UnityEnd(void)
     {
         UnityPrint(UnityStrFail);
 #ifdef UNITY_DIFFERENTIATE_FINAL_FAIL
-        UNITY_OUTPUT_CHAR('E'); UNITY_OUTPUT_CHAR('D');
+        UNITY_OUTPUT_CHAR_W('E'); UNITY_OUTPUT_CHAR_W('D');
 #endif
     }
     UNITY_PRINT_EOL();
@@ -2678,7 +2674,7 @@ int UnityParseOptions(int argc, char** argv)
                     break;
                 default:
                     UnityPrint("ERROR: Unknown Option ");
-                    UNITY_OUTPUT_CHAR(argv[i][1]);
+                    UNITY_OUTPUT_CHAR_W(argv[i][1]);
                     UNITY_PRINT_EOL();
                     /* Now display help */
                     /* FALLTHRU */

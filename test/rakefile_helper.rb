@@ -265,8 +265,12 @@ module RakefileHelpers
     src_files << File.join('..','src','unity.c')
 
     # Build object files
+    spy_defines = [
+      'UNITY_OUTPUT_CHAR_W=UnityOutputCharSpy',
+      'UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION=UnityOutputCharSpy\(int\)'
+    ]
     $extra_paths = [File.join('..','extras','fixture','src'), File.join('..','extras','memory','src')]
-    obj_list = src_files.map { |f| compile(f, ['UNITY_SKIP_DEFAULT_RUNNER', 'UNITY_FIXTURE_NO_EXTRAS']) }
+    obj_list = src_files.map { |f| compile(f, spy_defines + ['UNITY_SKIP_DEFAULT_RUNNER', 'UNITY_FIXTURE_NO_EXTRAS']) }
 
     # Link the test executable
     test_base = File.basename('fixtures_test', C_EXTENSION)
@@ -278,6 +282,10 @@ module RakefileHelpers
   end
 
   def test_memory()
+    spy_defines = [
+      'UNITY_OUTPUT_CHAR_W=UnityOutputCharSpy',
+      'UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION=UnityOutputCharSpy\(int\)'
+    ]
     { 'w_malloc' => [],
       'wo_malloc' => ['UNITY_EXCLUDE_STDLIB_MALLOC']
     }.each_pair do |name, defs|
@@ -290,8 +298,8 @@ module RakefileHelpers
       src_files << File.join('..','src','unity.c')
 
       # Build object files
-      $extra_paths = [File.join('..','extras','memory','src')]
-      obj_list = src_files.map { |f| compile(f, defs) }
+      $extra_paths = [File.join('..','extras','memory','src'), File.join('..','extras','memory','test')]
+      obj_list = src_files.map { |f| compile(f, spy_defines + defs) }
 
       # Link the test executable
       test_base = File.basename("memory_test_#{name}", C_EXTENSION)
@@ -321,7 +329,10 @@ module RakefileHelpers
 
       report "\nRunning Tests in #{test}"
       obj_list = []
-      test_defines = []
+      test_defines = [
+        'UNITY_OUTPUT_CHAR_W=UnityOutputCharSpy',
+        'UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION=UnityOutputCharSpy\(int\)'
+      ]
 
       # Detect dependencies and build required modules
       extract_headers(test).each do |header|

@@ -9,6 +9,8 @@
 #include "uart/MockConfig.h"
 #include "spi/MockConfig.h"
 
+void UnityOutputCharSpy(int c) { (void)putchar(c); }
+
 /* Stand-ins for two mocks sharing a filename, named by the folder each is included by */
 int uart_MockConfig_Init_Counter = 0;
 int uart_MockConfig_Verify_Counter = 0;

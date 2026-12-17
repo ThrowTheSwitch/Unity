@@ -19,7 +19,7 @@ TEST_SOURCE_FILE("some_file.c")
 */
 
 /* Include Passthroughs for Linking Tests */
-void putcharSpy(int c) { (void)putchar(c);}
+void UnityOutputCharSpy(int c) { (void)putchar(c); }
 void flushSpy(void) {}
 
 /* Global Variables Used During These Tests */

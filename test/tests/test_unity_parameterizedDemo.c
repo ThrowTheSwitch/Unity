@@ -7,6 +7,9 @@
 
 #include "unity.h"
 
+/* Passthrough for Linking */
+void UnityOutputCharSpy(int c) { (void)putchar(c); }
+
 /* Support for Meta Test Rig */
 #ifndef TEST_CASE
 #define TEST_CASE(...)

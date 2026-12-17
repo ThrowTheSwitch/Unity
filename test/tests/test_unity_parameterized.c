@@ -11,7 +11,7 @@
 #include "types_for_test.h"
 
 /* Include Passthroughs for Linking Tests */
-void putcharSpy(int c) { (void)putchar(c);}
+void UnityOutputCharSpy(int c) { (void)putchar(c);}
 void flushSpy(void) {}
 
 #define EXPECT_ABORT_BEGIN \
@@ -24,10 +24,10 @@ void flushSpy(void) {}
     if (Unity.CurrentTestFailed == 1) {                                        \
       SetToOneMeanWeAlreadyCheckedThisGuy = 1;                                 \
       UnityPrintNumberUnsigned(Unity.CurrentTestLineNumber);                   \
-      UNITY_OUTPUT_CHAR(':');                                                  \
+      UNITY_OUTPUT_CHAR_W(':');                                                 \
       UnityPrint(Unity.CurrentTestName);                                       \
       UnityPrint(":FAIL: [[[[ Test Should Have Failed But Did Not ]]]]");      \
-      UNITY_OUTPUT_CHAR('\n');                                                 \
+      UNITY_OUTPUT_CHAR_W('\n');                                                \
     }
 
 #define VERIFY_IGNORES_END                                                     \
@@ -37,10 +37,10 @@ void flushSpy(void) {}
     if (Unity.CurrentTestFailed == 1) {                                        \
       SetToOneMeanWeAlreadyCheckedThisGuy = 1;                                 \
       UnityPrintNumberUnsigned(Unity.CurrentTestLineNumber);                   \
-      UNITY_OUTPUT_CHAR(':');                                                  \
+      UNITY_OUTPUT_CHAR_W(':');                                                 \
       UnityPrint(Unity.CurrentTestName);                                       \
       UnityPrint(":FAIL: [[[[ Test Should Have Ignored But Did Not ]]]]");     \
-      UNITY_OUTPUT_CHAR('\n');                                                 \
+      UNITY_OUTPUT_CHAR_W('\n');                                                \
     }
 
 static int SetToOneToFailInTearDown;

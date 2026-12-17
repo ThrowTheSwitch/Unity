@@ -9,6 +9,8 @@
 
 #include "unity.h"
 
+void UnityOutputCharSpy(int c) { (void)putchar(c); }
+
 void setUp(void) {}
 void tearDown(void) {}
 

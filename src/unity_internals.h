@@ -346,6 +346,20 @@ typedef UNITY_FLOAT_TYPE UNITY_FLOAT;
   #endif
 #endif
 
+/*-------------------------------------------------------
+ * Output Char Wrapper: used internally by Unity to route
+ * output through test-infrastructure intercepts (spy,
+ * discard) while preserving the user-defined output channel.
+ * Override with -D UNITY_OUTPUT_CHAR_W=your_intercept and
+ * -D UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION=your_intercept(int)
+ *-------------------------------------------------------*/
+#ifdef UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION
+  extern void UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION;
+#endif
+#ifndef UNITY_OUTPUT_CHAR_W
+  #define UNITY_OUTPUT_CHAR_W(a)  UNITY_OUTPUT_CHAR(a)
+#endif
+
 #ifndef UNITY_OUTPUT_FLUSH
   #ifdef UNITY_USE_FLUSH_STDOUT
     /* We want to use the stdout flush utility */
@@ -369,7 +383,7 @@ typedef UNITY_FLOAT_TYPE UNITY_FLOAT;
 #endif
 
 #ifndef UNITY_PRINT_EOL
-#define UNITY_PRINT_EOL()   UNITY_OUTPUT_CHAR('\n')
+#define UNITY_PRINT_EOL()   UNITY_OUTPUT_CHAR_W('\n')
 #endif
 
 #ifndef UNITY_OUTPUT_START
