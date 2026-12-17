@@ -357,10 +357,10 @@ void test_FloatArrayMatrices(test_enum_t e, float n, char c)
   TEST_ASSERT_EQUAL_CHAR(exp_char[char_idx], c);
 
   char_idx = (char_idx + 1) % 6;
-  if ((float)char_idx == 0.0f)
+  if (char_idx == 0u)
   {
     float_idx = (float_idx + 1) % 3;
-    if ((float)float_idx == 0.0f)
+    if (float_idx == 0u)
     {
       enum_idx = (enum_idx + 1) % 3;
     }
