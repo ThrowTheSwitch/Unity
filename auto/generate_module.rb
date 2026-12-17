@@ -110,6 +110,7 @@ class UnityModuleGenerator
       boilerplates: {},
       test_prefix: 'Test',
       mock_prefix: 'Mock',
+      mock_suffix: '',
       test_define: 'TEST'
     }
   end
@@ -161,13 +162,20 @@ class UnityModuleGenerator
           includes: case cfg[:inc]
                     when :src then (@options[:includes][:src] || []) | pattern_traits[:inc].map { |f| format(f, module_name) }
                     when :inc then  @options[:includes][:inc] || []
-                    when :tst then (@options[:includes][:tst] || []) | pattern_traits[:inc].map { |f| format("#{@options[:mock_prefix]}#{f}", module_name) }
+                    when :tst then (@options[:includes][:tst] || []) | pattern_traits[:inc].map { |f| mock_header(format(f, module_name)) }
                     end
         }
       end
     end
 
     files
+  end
+
+  ############################
+  # CMock names a mock prefix + header stem + suffix + extension
+  def mock_header(header)
+    ext = File.extname(header)
+    "#{@options[:mock_prefix]}#{header.delete_suffix(ext)}#{@options[:mock_suffix]}#{ext}"
   end
 
   ############################
