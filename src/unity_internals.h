@@ -75,8 +75,10 @@
         /* https://en.cppreference.com/w/c/language/_Noreturn */
         #define UNITY_NORETURN _Noreturn
       #else /* Using newer Windows SDK or not MSVC compiler */
-        #if defined(__GNUC__)
+        #if defined(__GNUC__) || (defined(__clang__) && defined(_MSC_VER))
           /* The header <stdnoreturn.h> collides with __attribute(noreturn)__ from GCC. */
+          /* Clang-cl doesn't define __GNUC__ like regular clang, but still supports _Noreturn */
+          /*  <stdnoreturn.h> would break __declspec(noreturn) in the Windows sdk headers.*/
           #define UNITY_NORETURN _Noreturn
         #else
           #include <stdnoreturn.h>
@@ -1346,8 +1348,8 @@ int UnityTestMatches(void);
 #define UNITY_DETAIL_PUSH(label, value)                                                          UnityPushDetail((UNITY_DETAIL_LABEL_TYPE)(label), (UNITY_DETAIL_VALUE_TYPE)(value), __LINE__)
 #define UNITY_DETAIL_POP(label, value)                                                           UnityPopDetail((UNITY_DETAIL_LABEL_TYPE)(label), (UNITY_DETAIL_VALUE_TYPE)(value), __LINE__)
 #else
-#define UNITY_DETAIL_PUSH(label, value)                                                          UNITY_TEST_FAIL((UNITY_LINE_TYPE)(line), UnityStrErrDetailStack)
-#define UNITY_DETAIL_POP(label, value)                                                           UNITY_TEST_FAIL((UNITY_LINE_TYPE)(line), UnityStrErrDetailStack)
+#define UNITY_DETAIL_PUSH(label, value)                                                          UNITY_TEST_FAIL((UNITY_LINE_TYPE)(__LINE__), UnityStrErrDetailStack)
+#define UNITY_DETAIL_POP(label, value)                                                           UNITY_TEST_FAIL((UNITY_LINE_TYPE)(__LINE__), UnityStrErrDetailStack)
 #endif
 
 /* End of UNITY_INTERNALS_H */

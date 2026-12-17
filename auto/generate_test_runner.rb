@@ -117,7 +117,7 @@ class UnityTestRunnerGenerator
     return unless @options[:header_file] && !@options[:header_file].empty?
 
     File.open(@options[:header_file], 'w') do |output|
-      create_h_file(output, @options[:header_file], tests, headers, used_mocks)
+      create_h_file(output, @options[:header_file], tests, testfile_includes, used_mocks)
     end
   end
 
@@ -432,7 +432,11 @@ class UnityTestRunnerGenerator
     output.puts('        return;')
     output.puts('#endif')
     output.puts('    Unity.NumberOfTests++;')
+    output.puts('#ifdef UNITY_DETAIL_STACK_SIZE')
+    output.puts('    Unity.CurrentDetailStackSize = 0;')
+    output.puts('#else')
     output.puts('    UNITY_CLR_DETAILS();')
+    output.puts('#endif')
     output.puts('    UNITY_EXEC_TIME_START();')
     output.puts('    CMock_Init();')
     output.puts('    if (TEST_PROTECT())')
