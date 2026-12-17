@@ -23,7 +23,7 @@ static const UNITY_DOUBLE d_zero = 0.0;
 
 /* Macros for Catching An Expected Failure or Ignore */
 #define EXPECT_ABORT_BEGIN \
-    startPutcharSpy();     \
+    discardPutcharSpy();   \
     if (TEST_PROTECT())    \
     {
 
@@ -54,23 +54,17 @@ static const UNITY_DOUBLE d_zero = 0.0;
       UNITY_OUTPUT_CHAR('\n');                                                 \
     }
 
-/* Tricky series of macros to set USING_OUTPUT_SPY */
-#define USING_SPY_AS(a)           EXPAND_AND_USE_2ND(ASSIGN_VALUE(a), 0)
-#define ASSIGN_VALUE(a)           VAL_##a
-#define VAL_putcharSpy            0, 1
-#define EXPAND_AND_USE_2ND(a, b)  SECOND_PARAM(a, b, throwaway)
-#define SECOND_PARAM(a, b, ...)   b
-#if USING_SPY_AS(UNITY_OUTPUT_CHAR)
-  #define USING_OUTPUT_SPY /* true only if UNITY_OUTPUT_CHAR = putcharSpy */
-#endif
+/* The spy infrastructure is always available in test builds that include
+ * this header. USING_OUTPUT_SPY guards in test files are always satisfied. */
+#define USING_OUTPUT_SPY
 
-#ifdef USING_OUTPUT_SPY
 #include <stdio.h>
 #define SPY_BUFFER_MAX 40
 static char putcharSpyBuffer[SPY_BUFFER_MAX];
-#endif
 static UNITY_COUNTER_TYPE indexSpyBuffer;
-static UNITY_COUNTER_TYPE putcharSpyEnabled;
+
+typedef enum { SPY_PASSTHROUGH = 0, SPY_CAPTURE, SPY_DISCARD } SpyMode;
+static SpyMode spyMode = SPY_PASSTHROUGH;
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -80,36 +74,37 @@ static UNITY_COUNTER_TYPE putcharSpyEnabled;
 void startPutcharSpy(void)
 {
     indexSpyBuffer = 0;
-    putcharSpyEnabled = 1;
+    spyMode = SPY_CAPTURE;
 }
 
 void endPutcharSpy(void)
 {
-    putcharSpyEnabled = 0;
+    spyMode = SPY_PASSTHROUGH;
+}
+
+void discardPutcharSpy(void)
+{
+    spyMode = SPY_DISCARD;
 }
 
 char* getBufferPutcharSpy(void)
 {
-#ifdef USING_OUTPUT_SPY
     putcharSpyBuffer[indexSpyBuffer] = '\0';
     return putcharSpyBuffer;
-#else
-    return NULL;
-#endif
 }
 
-void putcharSpy(int c)
+void UnityOutputCharSpy(int c)
 {
-#ifdef USING_OUTPUT_SPY
-    if (putcharSpyEnabled)
+    if (spyMode == SPY_CAPTURE)
     {
         if (indexSpyBuffer < SPY_BUFFER_MAX - 1)
             putcharSpyBuffer[indexSpyBuffer++] = (char)c;
-    } else
-        putchar((char)c);
-#else
-    (void)c;
-#endif
+    }
+    else if (spyMode == SPY_PASSTHROUGH)
+    {
+        UNITY_OUTPUT_CHAR(c);
+    }
+    /* SPY_DISCARD: drop silently */
 }
 
 /* This is for counting the calls to the flushSpy */

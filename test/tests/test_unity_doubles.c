@@ -1212,8 +1212,12 @@ void testNotEqualDoubleEachEqualLengthZero(void)
 
 void testDoublePrinting(void)
 {
-#if defined(UNITY_EXCLUDE_FLOAT_PRINT) || defined(UNITY_EXCLUDE_DOUBLE) || !defined(USING_OUTPUT_SPY)
-    TEST_IGNORE();
+#if defined(UNITY_EXCLUDE_FLOAT_PRINT)
+    TEST_IGNORE_MESSAGE("Floating Point Printing Disabled");
+#elif defined(UNITY_EXCLUDE_DOUBLE)
+    TEST_IGNORE_MESSAGE("Doubles Disabled");
+#elif !defined(USING_OUTPUT_SPY)
+    TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");
 #else
     TEST_ASSERT_EQUAL_PRINT_FLOATING("0",             0.0);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("4.99e-07",      0.000000499);
@@ -1259,8 +1263,12 @@ void testDoublePrinting(void)
 
 void testDoublePrintingRoundTiesToEven(void)
 {
-#if defined(UNITY_EXCLUDE_FLOAT_PRINT) || defined(UNITY_EXCLUDE_DOUBLE) || !defined(USING_OUTPUT_SPY)
-    TEST_IGNORE();
+#if defined(UNITY_EXCLUDE_FLOAT_PRINT)
+    TEST_IGNORE_MESSAGE("Floating Point Printing Disabled");
+#elif defined(UNITY_EXCLUDE_DOUBLE)
+    TEST_IGNORE_MESSAGE("Doubles Disabled");
+#elif !defined(USING_OUTPUT_SPY)
+    TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");
 #else
   #ifdef UNITY_ROUND_TIES_AWAY_FROM_ZERO
     TEST_ASSERT_EQUAL_PRINT_FLOATING("1.00000001e+10", 10000000050.0);
@@ -1274,8 +1282,12 @@ void testDoublePrintingRoundTiesToEven(void)
 
 void testDoublePrintingInfinityAndNaN(void)
 {
-#if defined(UNITY_EXCLUDE_FLOAT_PRINT) || defined(UNITY_EXCLUDE_DOUBLE) || !defined(USING_OUTPUT_SPY)
-    TEST_IGNORE();
+#if defined(UNITY_EXCLUDE_FLOAT_PRINT)
+    TEST_IGNORE_MESSAGE("Floating Point Printing Disabled");
+#elif defined(UNITY_EXCLUDE_DOUBLE)
+    TEST_IGNORE_MESSAGE("Doubles Disabled");
+#elif !defined(USING_OUTPUT_SPY)
+    TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");
 #else
     TEST_ASSERT_EQUAL_PRINT_FLOATING("Infinity",   1.0 / d_zero);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("Negative Infinity", -1.0 / d_zero);

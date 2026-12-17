@@ -33,7 +33,7 @@ void UnityOutputCharSpy_Destroy(void)
     free(buffer);
 }
 
-void UnityOutputCharSpy_OutputChar(int c)
+void UnityOutputCharSpy(int c)
 {
     if (spy_enable)
     {
@@ -42,7 +42,7 @@ void UnityOutputCharSpy_OutputChar(int c)
     }
     else
     {
-        putchar(c);
+        UNITY_OUTPUT_CHAR(c);
     }
 }
 

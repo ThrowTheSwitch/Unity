@@ -6,6 +6,11 @@
 ========================================================================= */
 
 #include "unity_fixture.h"
+#include <stdio.h>
+
+/* Passthrough for linking when UNITY_OUTPUT_CHAR_W is overridden by test infrastructure */
+void UnityOutputCharSpy(int c);
+void UnityOutputCharSpy(int c) { (void)putchar(c); }
 
 static void runAllTests(void)
 {

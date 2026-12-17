@@ -12,11 +12,11 @@ endif
 #DEBUG = -O0 -g
 CFLAGS += -std=c99 -pedantic -Wall -Wextra -Werror
 CFLAGS += $(DEBUG)
-DEFINES = -D UNITY_OUTPUT_CHAR=UnityOutputCharSpy_OutputChar
+DEFINES = -D UNITY_OUTPUT_CHAR_W=UnityOutputCharSpy
 ifeq ($(OS),Windows_NT)
-  DEFINES += -D UNITY_OUTPUT_CHAR_HEADER_DECLARATION=UnityOutputCharSpy_OutputChar(int)
+  DEFINES += -D UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION=UnityOutputCharSpy(int)
 else
-  DEFINES += -D UNITY_OUTPUT_CHAR_HEADER_DECLARATION=UnityOutputCharSpy_OutputChar\(int\)
+  DEFINES += -D UNITY_OUTPUT_CHAR_W_HEADER_DECLARATION=UnityOutputCharSpy\(int\)
 endif
 SRC = ../src/unity_memory.c \
       ../../../src/unity.c   \
