@@ -7,6 +7,7 @@
 
 #include "unity.h"
 #define TEST_INSTANCES
+#define SPY_BUFFER_MAX 256
 #include "self_assessment_utils.h"
 
 static int SetToOneToFailInTearDown;
@@ -391,4 +392,86 @@ void testCstringsEscapeSequence(void)
     endPutcharSpy();
     TEST_ASSERT_EQUAL_STRING("\\x16\\x10", getBufferPutcharSpy());
 #endif
+}
+
+void testComparedStringsDistinguishLiteralEscapes(void)
+{
+    EXPECT_ABORT_BEGIN
+    startPutcharSpy();
+    TEST_ASSERT_EQUAL_STRING("\x01\r\n", "\\x01\\r\\n");
+    VERIFY_FAILS_END
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_NOT_NULL(strstr(getBufferPutcharSpy(),
+            "Expected '\\x01\\r\\n' Was '\\\\x01\\\\r\\\\n'"));
+    }
+}
+
+void testComparedStringsLenDistinguishLiteralEscapes(void)
+{
+    EXPECT_ABORT_BEGIN
+    startPutcharSpy();
+    TEST_ASSERT_EQUAL_STRING_LEN("\x01" "abc", "\\x01abc", 4);
+    VERIFY_FAILS_END
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_NOT_NULL(strstr(getBufferPutcharSpy(),
+            "Expected '\\x01abc' Was '\\\\x01'"));
+    }
+}
+
+void testComparedStringArraysDistinguishLiteralEscapes(void)
+{
+    const char* expected[] = { "\\x01" };
+    const char* actual[] = { "\x01" };
+
+    EXPECT_ABORT_BEGIN
+    startPutcharSpy();
+    TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, 1);
+    VERIFY_FAILS_END
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_NOT_NULL(strstr(getBufferPutcharSpy(),
+            "Expected '\\\\x01' Was '\\x01'"));
+    }
+}
+
+void testComparedStringEachEqualDistinguishesLiteralEscapes(void)
+{
+    const char* actual[] = { "\\n" };
+
+    EXPECT_ABORT_BEGIN
+    startPutcharSpy();
+    TEST_ASSERT_EACH_EQUAL_STRING("\n", actual, 1);
+    VERIFY_FAILS_END
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_NOT_NULL(strstr(getBufferPutcharSpy(),
+            "Expected '\\n' Was '\\\\n'"));
+    }
+}
+
+void testOrdinaryStringOutputPreservesBackslashes(void)
+{
+    startPutcharSpy();
+    UnityPrint("C:\\test\\x01");
+    endPutcharSpy();
+    TEST_ASSERT_EQUAL_STRING("C:\\test\\x01", getBufferPutcharSpy());
+
+    startPutcharSpy();
+    UnityPrintLen("C:\\test\\x01", 7);
+    endPutcharSpy();
+    TEST_ASSERT_EQUAL_STRING("C:\\test", getBufferPutcharSpy());
+}
+
+void testFailureMessageOutputPreservesBackslashes(void)
+{
+    EXPECT_ABORT_BEGIN
+    startPutcharSpy();
+    TEST_FAIL_MESSAGE("C:\\test\\x01");
+    VERIFY_FAILS_END
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_NOT_NULL(strstr(getBufferPutcharSpy(), "C:\\test\\x01"));
+    }
 }
