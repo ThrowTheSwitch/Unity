@@ -45,6 +45,7 @@ project(unity
 option(UNITY_EXTENSION_FIXTURE "Compiles Unity with the \"fixture\" extension." OFF)
 option(UNITY_EXTENSION_MEMORY "Compiles Unity with the \"memory\" extension." OFF)
 option(UNITY_SUPPORT_INT64 "Enable 64bit integer support. OFF means autodetect." OFF)
+option(UNITY_SUPPORT_DOUBLE "Enable double-precision floating-point assertions." OFF)
 
 set(UNITY_EXTENSION_FIXTURE_ENABLED $<BOOL:${UNITY_EXTENSION_FIXTURE}>)
 set(UNITY_EXTENSION_MEMORY_ENABLED $<OR:${UNITY_EXTENSION_FIXTURE_ENABLED},$<BOOL:${UNITY_EXTENSION_MEMORY}>>)
@@ -97,6 +98,7 @@ set(${PROJECT_NAME}_PUBLIC_HEADERS
 target_compile_definitions(${PROJECT_NAME}
     PUBLIC
         $<$<BOOL:${UNITY_SUPPORT_INT64}>:UNITY_SUPPORT_64>
+        $<$<BOOL:${UNITY_SUPPORT_DOUBLE}>:UNITY_INCLUDE_DOUBLE>
 )
 
 set_target_properties(${PROJECT_NAME}

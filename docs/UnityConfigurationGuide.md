@@ -157,6 +157,10 @@ Trying to include `float.h` on these platforms would result in an error. This le
 By default, Unity guesses that you will want single precision floating point support, but not double precision.
 It's easy to change either of these using the include and exclude options here.
 You may include neither, either, or both, as suits your needs.
+When building Unity with CMake, pass `-DUNITY_SUPPORT_DOUBLE=ON` to enable
+`UNITY_INCLUDE_DOUBLE` for Unity and targets that link to `unity::framework`.
+The option is off by default.
+
 For features that are enabled, the following floating point options also become available.
 
 _Example:_
