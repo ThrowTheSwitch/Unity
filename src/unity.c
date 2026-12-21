@@ -55,6 +55,9 @@ static const char UNITY_PROGMEM UnityStrNegInf[]                 = "Negative Inf
 static const char UNITY_PROGMEM UnityStrNaN[]                    = "NaN";
 static const char UNITY_PROGMEM UnityStrDet[]                    = "Determinate";
 static const char UNITY_PROGMEM UnityStrInvalidFloatTrait[]      = "Invalid Float Trait";
+#ifdef UNITY_EXCLUDE_FLOAT_PRINT
+static const char UNITY_PROGMEM UnityStrComparison[]             = " Comparison Failed ";
+#endif
 #endif
 const char UNITY_PROGMEM UnityStrErrShorthand[]                  = "Unity Shorthand Support Disabled";
 const char UNITY_PROGMEM UnityStrErrFloat[]                      = "Unity Floating Point Disabled";
@@ -1149,7 +1152,6 @@ void UnityAssertFloatsWithin(const UNITY_FLOAT delta,
     }
 }
 
-#ifndef   UNITY_EXCLUDE_FLOAT_PRINT
 /*-----------------------------------------------*/
 void UnityAssertFloatsNotWithin(const UNITY_FLOAT delta,
                                 const UNITY_FLOAT expected,
@@ -1162,10 +1164,14 @@ void UnityAssertFloatsNotWithin(const UNITY_FLOAT delta,
     if (UnityFloatsWithin(delta, expected, actual))
     {
         UnityTestResultsFailBegin(lineNumber);
+#ifndef UNITY_EXCLUDE_FLOAT_PRINT
         UnityPrint(UnityStrExpected);
         UnityPrintFloat((UNITY_DOUBLE)expected);
         UnityPrint(UnityStrNotEqual);
         UnityPrintFloat((UNITY_DOUBLE)actual);
+#else
+        UnityPrint(UnityStrComparison);
+#endif
         UnityAddMsgIfSpecified(msg);
         UNITY_FAIL_AND_BAIL;
     }
@@ -1193,17 +1199,20 @@ void UnityAssertGreaterOrLessFloat(const UNITY_FLOAT threshold,
     if (failed)
     {
         UnityTestResultsFailBegin(lineNumber);
+#ifndef UNITY_EXCLUDE_FLOAT_PRINT
         UnityPrint(UnityStrExpected);
         UnityPrintFloat(actual);
         if (compare & UNITY_GREATER_THAN) { UnityPrint(UnityStrGt); }
         if (compare & UNITY_SMALLER_THAN) { UnityPrint(UnityStrLt); }
         if (compare & UNITY_EQUAL_TO)     { UnityPrint(UnityStrOrEqual);  }
         UnityPrintFloat(threshold);
+#else
+        UnityPrint(UnityStrComparison);
+#endif
         UnityAddMsgIfSpecified(msg);
         UNITY_FAIL_AND_BAIL;
     }
 }
-#endif /* ! UNITY_EXCLUDE_FLOAT_PRINT */
 
 /*-----------------------------------------------*/
 void UnityAssertFloatSpecial(const UNITY_FLOAT actual,
@@ -1378,7 +1387,6 @@ void UnityAssertDoublesWithin(const UNITY_DOUBLE delta,
     }
 }
 
-#ifndef    UNITY_EXCLUDE_FLOAT_PRINT
 /*-----------------------------------------------*/
 void UnityAssertDoublesNotWithin(const UNITY_DOUBLE delta,
                                  const UNITY_DOUBLE expected,
@@ -1391,10 +1399,14 @@ void UnityAssertDoublesNotWithin(const UNITY_DOUBLE delta,
     if (UnityDoublesWithin(delta, expected, actual))
     {
         UnityTestResultsFailBegin(lineNumber);
+#ifndef UNITY_EXCLUDE_FLOAT_PRINT
         UnityPrint(UnityStrExpected);
         UnityPrintFloat((UNITY_DOUBLE)expected);
         UnityPrint(UnityStrNotEqual);
         UnityPrintFloat((UNITY_DOUBLE)actual);
+#else
+        UnityPrint(UnityStrComparison);
+#endif
         UnityAddMsgIfSpecified(msg);
         UNITY_FAIL_AND_BAIL;
     }
@@ -1422,17 +1434,20 @@ void UnityAssertGreaterOrLessDouble(const UNITY_DOUBLE threshold,
     if (failed)
     {
         UnityTestResultsFailBegin(lineNumber);
+#ifndef UNITY_EXCLUDE_FLOAT_PRINT
         UnityPrint(UnityStrExpected);
         UnityPrintFloat(actual);
         if (compare & UNITY_GREATER_THAN) { UnityPrint(UnityStrGt); }
         if (compare & UNITY_SMALLER_THAN) { UnityPrint(UnityStrLt); }
         if (compare & UNITY_EQUAL_TO)     { UnityPrint(UnityStrOrEqual);  }
         UnityPrintFloat(threshold);
+#else
+        UnityPrint(UnityStrComparison);
+#endif
         UnityAddMsgIfSpecified(msg);
         UNITY_FAIL_AND_BAIL;
     }
 }
-#endif /* ! UNITY_EXCLUDE_FLOAT_PRINT */
 
 /*-----------------------------------------------*/
 void UnityAssertDoubleSpecial(const UNITY_DOUBLE actual,
