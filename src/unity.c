@@ -140,7 +140,7 @@ static UNITY_UINT UnityPrintAnsiEscapeString(const char* string)
 #endif
 
 /*-----------------------------------------------*/
-void UnityPrint(const char* string)
+static void UnityPrintString(const char* string, int escape_backslash)
 {
     const char* pch = string;
 
@@ -156,13 +156,26 @@ void UnityPrint(const char* string)
                 continue;
             }
 #endif
-            UnityPrintChar(pch);
+            if (escape_backslash && (*pch == '\\'))
+            {
+                UNITY_OUTPUT_CHAR_W('\\');
+                UNITY_OUTPUT_CHAR_W('\\');
+            }
+            else
+            {
+                UnityPrintChar(pch);
+            }
             pch++;
         }
     }
 }
 /*-----------------------------------------------*/
-void UnityPrintLen(const char* string, const UNITY_UINT32 length)
+void UnityPrint(const char* string)
+{
+    UnityPrintString(string, 0);
+}
+/*-----------------------------------------------*/
+static void UnityPrintStringLen(const char* string, const UNITY_UINT32 length, int escape_backslash)
 {
     const char* pch = string;
 
@@ -171,7 +184,12 @@ void UnityPrintLen(const char* string, const UNITY_UINT32 length)
         while (*pch && ((UNITY_UINT32)(pch - string) < length))
         {
             /* printable characters plus CR & LF are printed */
-            if ((*pch <= 126) && (*pch >= 32))
+            if (escape_backslash && (*pch == '\\'))
+            {
+                UNITY_OUTPUT_CHAR_W('\\');
+                UNITY_OUTPUT_CHAR_W('\\');
+            }
+            else if ((*pch <= 126) && (*pch >= 32))
             {
                 UNITY_OUTPUT_CHAR_W(*pch);
             }
@@ -197,6 +215,12 @@ void UnityPrintLen(const char* string, const UNITY_UINT32 length)
             pch++;
         }
     }
+}
+
+/*-----------------------------------------------*/
+void UnityPrintLen(const char* string, const UNITY_UINT32 length)
+{
+    UnityPrintStringLen(string, length, 0);
 }
 
 /*-----------------------------------------------*/
@@ -678,7 +702,8 @@ static void UnityPrintExpectedAndActualStrings(const char* expected, const char*
     if (expected != NULL)
     {
         UNITY_OUTPUT_CHAR_W('\'');
-        UnityPrint(expected);
+        /* Escape literal backslashes only in compared string values. */
+        UnityPrintString(expected, 1);
         UNITY_OUTPUT_CHAR_W('\'');
     }
     else
@@ -689,7 +714,7 @@ static void UnityPrintExpectedAndActualStrings(const char* expected, const char*
     if (actual != NULL)
     {
         UNITY_OUTPUT_CHAR_W('\'');
-        UnityPrint(actual);
+        UnityPrintString(actual, 1);
         UNITY_OUTPUT_CHAR_W('\'');
     }
     else
@@ -709,7 +734,7 @@ static void UnityPrintExpectedAndActualStringsLen(const char* expected,
     if (expected != NULL)
     {
         UNITY_OUTPUT_CHAR_W('\'');
-        UnityPrintLen(expected, length);
+        UnityPrintStringLen(expected, length, 1);
         UNITY_OUTPUT_CHAR_W('\'');
     }
     else
@@ -720,7 +745,7 @@ static void UnityPrintExpectedAndActualStringsLen(const char* expected,
     if (actual != NULL)
     {
         UNITY_OUTPUT_CHAR_W('\'');
-        UnityPrintLen(actual, length);
+        UnityPrintStringLen(actual, length, 1);
         UNITY_OUTPUT_CHAR_W('\'');
     }
     else
