@@ -9,39 +9,8 @@
 #include <stdio.h>
 #include "unity.h"
 #include "types_for_test.h"
-
-/* Include Passthroughs for Linking Tests */
-void UnityOutputCharSpy(int c) { (void)putchar(c);}
-void flushSpy(void) {}
-
-#define EXPECT_ABORT_BEGIN \
-    if (TEST_PROTECT())    \
-    {
-
-#define VERIFY_FAILS_END                                                       \
-    }                                                                          \
-    Unity.CurrentTestFailed = (Unity.CurrentTestFailed != 0) ? 0 : 1;          \
-    if (Unity.CurrentTestFailed == 1) {                                        \
-      SetToOneMeanWeAlreadyCheckedThisGuy = 1;                                 \
-      UnityPrintNumberUnsigned(Unity.CurrentTestLineNumber);                   \
-      UNITY_OUTPUT_CHAR_W(':');                                                 \
-      UnityPrint(Unity.CurrentTestName);                                       \
-      UnityPrint(":FAIL: [[[[ Test Should Have Failed But Did Not ]]]]");      \
-      UNITY_OUTPUT_CHAR_W('\n');                                                \
-    }
-
-#define VERIFY_IGNORES_END                                                     \
-    }                                                                          \
-    Unity.CurrentTestFailed = (Unity.CurrentTestIgnored != 0) ? 0 : 1;         \
-    Unity.CurrentTestIgnored = 0;                                              \
-    if (Unity.CurrentTestFailed == 1) {                                        \
-      SetToOneMeanWeAlreadyCheckedThisGuy = 1;                                 \
-      UnityPrintNumberUnsigned(Unity.CurrentTestLineNumber);                   \
-      UNITY_OUTPUT_CHAR_W(':');                                                 \
-      UnityPrint(Unity.CurrentTestName);                                       \
-      UnityPrint(":FAIL: [[[[ Test Should Have Ignored But Did Not ]]]]");     \
-      UNITY_OUTPUT_CHAR_W('\n');                                                \
-    }
+#define TEST_INSTANCES
+#include "self_assessment_utils.h"
 
 static int SetToOneToFailInTearDown;
 static int SetToOneMeanWeAlreadyCheckedThisGuy;
@@ -64,6 +33,7 @@ void setUp(void)
 
 void tearDown(void)
 {
+  endPutcharSpy(); /* Stop suppressing test output */
   if (SetToOneToFailInTearDown == 1)
     TEST_FAIL_MESSAGE("<= Failed in tearDown");
   if ((SetToOneMeanWeAlreadyCheckedThisGuy == 0) && (Unity.CurrentTestFailed > 0))
