@@ -22,6 +22,7 @@ Significant Bugfixes:
   - `unity_test_summary.rb` honors its own default result directory and root path again. @youdie006
   - Test runner generator keeps `TEST_CASE` arguments that contain braces, such as compound literals (#752)
   - Test name filters (`-f`, `-n`, `-x`) no longer split at a comma inside parentheses, so parameterized tests like `test_first(0,0)` can be selected (#779) @jadhavgaurav
+  - Fix repeated or incomplete diagnostics for TEST_ASSERT_NOT_EQUAL_STRING. @cao-hai-123
 
 ### Unity 2.7.0 (July 2026)
 
