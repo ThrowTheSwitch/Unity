@@ -7,6 +7,8 @@
 
 #include "unity.h"
 #define TEST_INSTANCES
+/* Capture the test location as well as the full assertion message. */
+#define SPY_BUFFER_MAX 192
 #include "self_assessment_utils.h"
 
 static int SetToOneToFailInTearDown;
@@ -197,6 +199,36 @@ void testNotNotEqualString2(void)
     EXPECT_ABORT_BEGIN
     TEST_ASSERT_NOT_EQUAL_STRING(NULL, NULL);
     VERIFY_FAILS_END
+}
+
+void testNotEqualStringFailureMessage(void)
+{
+    const char *output;
+    EXPECT_ABORT_BEGIN
+    startPutcharSpy();
+    TEST_ASSERT_NOT_EQUAL_STRING("foo", "foo");
+    VERIFY_FAILS_END
+    output = strstr(getBufferPutcharSpy(), "FAIL:");
+    /* Protect the output check separately from the expected failure. */
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_EQUAL_STRING("FAIL: Expected strings to be different", output);
+    }
+}
+
+void testNotEqualStringFailureWithCustomMessage(void)
+{
+    const char *output;
+    EXPECT_ABORT_BEGIN
+    startPutcharSpy();
+    TEST_ASSERT_NOT_EQUAL_STRING_MESSAGE("foo", "foo", "duplicate ID");
+    VERIFY_FAILS_END
+    output = strstr(getBufferPutcharSpy(), "FAIL:");
+    /* Protect the output check separately from the expected failure. */
+    if (TEST_PROTECT())
+    {
+        TEST_ASSERT_EQUAL_STRING("FAIL: Expected strings to be different" UNITY_FAILURE_DETAIL_SEPARATOR "duplicate ID", output);
+    }
 }
 
 void testNotEqualStringsLen(void)
