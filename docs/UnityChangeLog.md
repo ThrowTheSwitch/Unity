@@ -17,6 +17,7 @@ Prior to 2008, the project was an internal project and not released to the publi
 
 Significant Bugfixes:
 
+  - `size_t` array assertions check every element when `size_t` is wider than `int` (#517) @eps82-pitt
   - Correct Windows drive paths in the Python JUnit converter (#628) @nailongzhanshen666
   - Preserve colons in failure and ignore messages in the Python JUnit converter. @cao-hai-123
   - Default `UNITY_INCLUDE_EXEC_TIME` macros compile as ISO C99, are statement-safe, and accept `-Wsign-conversion` (#838)

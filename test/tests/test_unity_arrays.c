@@ -2082,6 +2082,29 @@ void testEqualUIntEachEqual(void)
     TEST_ASSERT_EACH_EQUAL_UINT(1, p3, 1);
 }
 
+void testSizeTArraysCheckEveryElement(void)
+{
+    size_t expected[] = {1, 2, 3, 4};
+    size_t actual[]   = {1, 2, 3, 5};
+    size_t each[]     = {7, 7, 7, 8};
+
+    TEST_ASSERT_EQUAL_size_t_ARRAY(expected, actual, 3);
+    TEST_ASSERT_EACH_EQUAL_size_t(7, each, 3);
+    TEST_ASSERT_size_t_ARRAY_WITHIN(1, expected, actual, 4);
+
+    EXPECT_ABORT_BEGIN
+    TEST_ASSERT_EQUAL_size_t_ARRAY(expected, actual, 4);
+    VERIFY_FAILS_END
+
+    EXPECT_ABORT_BEGIN
+    TEST_ASSERT_EACH_EQUAL_size_t(7, each, 4);
+    VERIFY_FAILS_END
+
+    EXPECT_ABORT_BEGIN
+    TEST_ASSERT_size_t_ARRAY_WITHIN(0, expected, actual, 4);
+    VERIFY_FAILS_END
+}
+
 void testNotEqualUIntEachEqual1(void)
 {
     unsigned int p0[] = {1, 65132u, 65132u, 65132u};
