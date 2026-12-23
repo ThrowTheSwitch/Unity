@@ -44,6 +44,24 @@ class WindowsPathsTest(unittest.TestCase):
                 self.assertEqual(failure.attrib['message'], 'expected 2 was 1')
                 self.assertIn('[File]=' + path + ', [Line]=24', failure.text)
 
+    def test_colons_in_failure_and_ignore_messages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = Path(tmp) / 'example.testfail'
+            output = Path(tmp) / 'result.xml'
+            result.write_text(
+                'C:/Tests/test_example.c:24:test_port:FAIL:port: expected 80: got 81\n'
+                'test_example.c:25:test_board:IGNORE: board: offline\n'
+            )
+            summary = CONVERTER.UnityTestSummary()
+            summary.set_targets([str(result)])
+            summary.set_output(str(output))
+            summary.run()
+            failed, skipped = ET.parse(output).getroot().findall('.//testcase')
+            self.assertEqual(failed.find('failure').attrib['message'],
+                             'port: expected 80: got 81')
+            self.assertEqual(skipped.find('skipped').attrib['message'],
+                             'board: offline')
+
     def test_windows_pass_and_ignore(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = Path(tmp) / 'example.testpass'
