@@ -1220,6 +1220,8 @@ void testFloatPrinting(void)
 #elif !defined(USING_OUTPUT_SPY)
     TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");
 #else
+    static const UNITY_FLOAT neg_zero = -0.0f;
+    
     TEST_ASSERT_EQUAL_PRINT_FLOATING("0",            0.0f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("4.99e-07",     0.000000499f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("0.1004695",    0.100469499f);
@@ -1232,7 +1234,12 @@ void testFloatPrinting(void)
     TEST_ASSERT_EQUAL_PRINT_FLOATING("16.00006",     16.00006f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("9999999",      9999999.0f); /*Last full print integer*/
 
-    TEST_ASSERT_EQUAL_PRINT_FLOATING("-0",            -0.0f);
+    if (signbit(neg_zero)) {
+       TEST_ASSERT_EQUAL_PRINT_FLOATING("-0", neg_zero); 
+    }
+    else  {
+       TEST_ASSERT_EQUAL_PRINT_FLOATING("0", neg_zero); 
+    }
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-4.99e-07",     -0.000000499f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-0.1004695",    -0.100469499f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-2",            -1.9999995f); /*Rounding to int place*/

@@ -1219,6 +1219,8 @@ void testDoublePrinting(void)
 #elif !defined(USING_OUTPUT_SPY)
     TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");
 #else
+    static const UNITY_DOUBLE neg_zero = -0.0;
+    
     TEST_ASSERT_EQUAL_PRINT_FLOATING("0",             0.0);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("4.99e-07",      0.000000499);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("5.0000005e-07", 0.00000050000005);
@@ -1232,7 +1234,12 @@ void testDoublePrinting(void)
     TEST_ASSERT_EQUAL_PRINT_FLOATING("16.0000006",    16.0000006);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("999999999",     999999999.0); /*Last full print integer*/
 
-    TEST_ASSERT_EQUAL_PRINT_FLOATING("0",              -0.0); /* -0 no supported on all targets */
+    if (signbit(neg_zero)) {
+      TEST_ASSERT_EQUAL_PRINT_FLOATING("-0", neg_zero);
+    } 
+    else {
+      TEST_ASSERT_EQUAL_PRINT_FLOATING("0", neg_zero);
+    }
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-4.99e-07",      -0.000000499);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-5.0000005e-07", -0.00000050000005);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-0.100469499",   -0.100469499);

@@ -366,28 +366,22 @@ void UnityPrintFloat(const UNITY_DOUBLE input_number)
     static const int sig_digits = 9;
     static const UNITY_INT32 min_scaled = 100000000;
     static const UNITY_INT32 max_scaled = 1000000000;
-    static const UNITY_DOUBLE epsilon = UNITY_DOUBLE_PRECISION;
 #else
     static const int sig_digits = 7;
     static const UNITY_INT32 min_scaled = 1000000;
     static const UNITY_INT32 max_scaled = 10000000;
-    static const UNITY_DOUBLE epsilon = UNITY_FLOAT_PRECISION;
 #endif
 
     UNITY_DOUBLE number = input_number;
 
-    /* handle zero, NaN, and +/- infinity */
-    if (UNITY_ABS(number) < epsilon)
-    {
-        UnityPrint("0");
-    }
-    else if (UNITY_IS_NAN(number))
+    /* handle NaN, +/- infinity, and exact zero (positive and negative) */
+    if (UNITY_IS_NAN(number))
     {
         UnityPrint(UnityStrNaN);
     }
     else if (UNITY_IS_INF(number))
     {
-        if (number < 0.0f) 
+        if (number < 0.0f)
         {
             UnityPrint(UnityStrNegInf);
         }
@@ -395,6 +389,13 @@ void UnityPrintFloat(const UNITY_DOUBLE input_number)
         {
             UnityPrint(UnityStrInf);
         }
+    }
+    else if (!(UNITY_ABS(number) > (UNITY_DOUBLE)0.0f))
+    {
+        /* Exact zero — use signbit() to detect negative zero without == comparison */
+        if (signbit(input_number))
+            UNITY_OUTPUT_CHAR_W('-');
+        UnityPrint("0");
     }
     else
     {
