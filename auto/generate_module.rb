@@ -111,7 +111,8 @@ class UnityModuleGenerator
       test_prefix: 'Test',
       mock_prefix: 'Mock',
       mock_suffix: '',
-      test_define: 'TEST'
+      test_define: 'TEST',
+      logger: nil
     }
   end
 
@@ -214,7 +215,7 @@ class UnityModuleGenerator
     files.each_with_index do |file, _i|
       # If this file already exists, don't overwrite it.
       if File.exist?(file[:path])
-        puts "File #{file[:path]} already exists!"
+        log(:warning, "File #{file[:path]} already exists!")
         next
       end
       # Create the path first if necessary.
@@ -230,15 +231,15 @@ class UnityModuleGenerator
       if @options[:update_svn]
         `svn add \"#{file[:path]}\"`
         if $?.exitstatus.zero?
-          puts "File #{file[:path]} created and added to source control"
+          log(:info, "File #{file[:path]} created and added to source control")
         else
-          puts "File #{file[:path]} created but FAILED adding to source control!"
+          log(:warning, "File #{file[:path]} created but FAILED adding to source control!")
         end
       else
-        puts "File #{file[:path]} created"
+        log(:info, "File #{file[:path]} created")
       end
     end
-    puts 'Generate Complete'
+    log(:info, 'Generate Complete')
   end
 
   ############################
@@ -248,16 +249,28 @@ class UnityModuleGenerator
       if File.exist?(file)
         if @options[:update_svn]
           `svn delete \"#{file}\" --force`
-          puts "File #{file} deleted and removed from source control"
+          log(:info, "File #{file} deleted and removed from source control")
         else
           FileUtils.remove(file)
-          puts "File #{file} deleted"
+          log(:info, "File #{file} deleted")
         end
       else
-        puts "File #{file} does not exist so cannot be removed."
+        log(:warning, "File #{file} does not exist so cannot be removed.")
       end
     end
-    puts 'Destroy Complete'
+    log(:info, 'Destroy Complete')
+  end
+
+  private
+
+  ############################
+  # Hands a message to the :logger option when one is given, which receives its level
+  # (:error, :warning, :info or :debug) and the message, and decides itself what to show.
+  # Without one, prints the message as the generator always has.
+  def log(level, message)
+    return @options[:logger].call(level, message) unless @options[:logger].nil?
+
+    puts message
   end
 end
 
