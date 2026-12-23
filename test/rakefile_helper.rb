@@ -428,6 +428,7 @@ module RakefileHelpers
     report "\nRunning Unity Examples with Make"
     combined_output = ''
     [ "make -s",                 # test with all defaults
+      "make -s DEBUG=-DUNITY_EXCLUDE_FLOAT_PRINT", # test with float printing excluded
       "make -s coverage",        # test with coverage
       "make -s execTimeDetection", # compile default UNITY_INCLUDE_EXEC_TIME macros
       "cd #{File.join("..","extras","fixture",'test')} && make -s default noStdlibMalloc",
