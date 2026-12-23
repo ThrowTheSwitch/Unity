@@ -18,11 +18,13 @@ Prior to 2008, the project was an internal project and not released to the publi
 Significant Bugfixes:
 
   - Correct Windows drive paths in the Python JUnit converter (#628) @nailongzhanshen666
+  - Preserve colons in failure and ignore messages in the Python JUnit converter. @cao-hai-123
   - Default `UNITY_INCLUDE_EXEC_TIME` macros compile as ISO C99, are statement-safe, and accept `-Wsign-conversion` (#838)
   - `unity_test_summary.rb` honors its own default result directory and root path again. @youdie006
   - Test runner generator keeps `TEST_CASE` arguments that contain braces, such as compound literals (#752)
   - Test name filters (`-f`, `-n`, `-x`) no longer split at a comma inside parentheses, so parameterized tests like `test_first(0,0)` can be selected (#779) @jadhavgaurav
-  - `UNITY_EXCLUDE_FLOAT_PRINT` builds link again when a test uses the float or double `NOT_WITHIN`, `NOT_EQUAL` or greater/less assertions (broken since #815) @foxredlabs
+  - Fix bug when not using `UNITY_EXCLUDE_FLOAT_PRINT` with float or double `NOT_WITHIN`, `NOT_EQUAL` or greater/less assertions @foxredlabs
+  - Fix repeated or incomplete diagnostics for TEST_ASSERT_NOT_EQUAL_STRING. @cao-hai-123
 
 ### Unity 2.7.0 (July 2026)
 

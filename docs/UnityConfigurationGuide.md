@@ -397,7 +397,7 @@ void PrintIterationCount(void)
 }
 ```
 
-#### `UNITY_EXCLUDE_SETJMP`
+#### `UNITY_EXCLUDE_SETJMP_H`
 
 If your embedded system doesn't support the standard library setjmp, you can exclude Unity's reliance on this by using this define.
 This dropped dependence comes at a price, though.
@@ -407,14 +407,14 @@ Very likely, if your compiler doesn't support setjmp, you wouldn't have had the 
 _Example:_
 
 ```C
-#define UNITY_EXCLUDE_SETJMP
+#define UNITY_EXCLUDE_SETJMP_H
 ```
 
 #### `UNITY_TEST_PROTECT`
 
 #### `UNITY_TEST_ABORT`
 
-Unity handles test failures via `setjmp`/`longjmp` pair by default. As mentioned above, you can disable this with `UNITY_EXCLUDE_SETJMP`. You can also customise what happens on every `TEST_PROTECT` and `TEST_ABORT` call. This can be accomplished by providing user-defined `UNITY_TEST_PROTECT` and `UNITY_TEST_ABORT` macros (and these may be defined independently).
+Unity handles test failures via `setjmp`/`longjmp` pair by default. As mentioned above, you can disable this with `UNITY_EXCLUDE_SETJMP_H`. You can also customise what happens on every `TEST_PROTECT` and `TEST_ABORT` call. This can be accomplished by providing user-defined `UNITY_TEST_PROTECT` and `UNITY_TEST_ABORT` macros (and these may be defined independently).
 
 `UNITY_TEST_PROTECT` is used as an `if` statement expression, and has to evaluate to `true` on the first call (when saving stack environment with `setjmp`), and to `false` when it returns as a result of a `TEST_ABORT` (when restoring the stack environment with `longjmp`).
 

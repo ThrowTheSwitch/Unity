@@ -1950,16 +1950,8 @@ void UnityAssertNotEqualString(const char* expected,
     if (Unity.CurrentTestFailed)
     {
         UnityTestResultsFailBegin(lineNumber);
-        UnityPrint(UnityStrExpected);
-
-        if (msg)
-        {
-            UnityAddMsgIfSpecified(msg);
-        }
-        else
-        {
-            UnityPrint(" Expected strings to be different");
-        }
+        UnityPrint(" Expected strings to be different");
+        UnityAddMsgIfSpecified(msg);
 
         UNITY_FAIL_AND_BAIL;
     }

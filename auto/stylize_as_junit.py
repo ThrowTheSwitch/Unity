@@ -46,12 +46,16 @@ class UnityTestSummary:
             entry = entry_one | entry_two
 
             delimiter = Literal(':').suppress()
+
             # Format of a result line is `[file_name]:line:test_name:RESULT[:msg]`
+            # Keep any further colons in the message, including detail separators.
+            message = Regex(r'[^\r\n]+')
+
             tc_result_line = Group(ZeroOrMore(entry.setResultsName('tc_file_name'))
                 + delimiter + entry.setResultsName('tc_line_nr')
                 + delimiter + entry.setResultsName('tc_name')
                 + delimiter + entry.setResultsName('tc_status') +
-                Optional(delimiter + entry.setResultsName('tc_msg'))).setResultsName("tc_line")
+                Optional(delimiter + message.setResultsName('tc_msg'))).setResultsName("tc_line")
 
             eol = LineEnd().suppress()
             sol = LineStart().suppress()
