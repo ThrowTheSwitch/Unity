@@ -291,6 +291,16 @@ typedef UNITY_FLOAT_TYPE UNITY_FLOAT;
 #endif
 #endif
 
+/* signbit macro is provided by math.h in C99+. Fallback returns 0 (treats all
+ * zeros as positive) for C89 targets where negative zero is not preserved. */
+#ifndef UNITY_SIGNBIT
+#ifdef signbit
+#define UNITY_SIGNBIT(n) signbit(n)
+#else
+#define UNITY_SIGNBIT(n) 0
+#endif
+#endif
+
 /* Calculates the absolute value of the given number */
 #ifndef UNITY_ABS
   #define UNITY_ABS(n) (((n) < 0) ? -(n) : (n))

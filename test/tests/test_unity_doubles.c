@@ -1234,7 +1234,7 @@ void testDoublePrinting(void)
     TEST_ASSERT_EQUAL_PRINT_FLOATING("16.0000006",    16.0000006);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("999999999",     999999999.0); /*Last full print integer*/
 
-    if (signbit(neg_zero)) {
+    if (UNITY_SIGNBIT(neg_zero)) {
       TEST_ASSERT_EQUAL_PRINT_FLOATING("-0", neg_zero);
     } 
     else {

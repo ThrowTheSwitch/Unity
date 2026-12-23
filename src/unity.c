@@ -393,7 +393,7 @@ void UnityPrintFloat(const UNITY_DOUBLE input_number)
     else if (!(UNITY_ABS(number) > (UNITY_DOUBLE)0.0f))
     {
         /* Exact zero — use signbit() to detect negative zero without == comparison */
-        if (signbit(input_number))
+        if (UNITY_SIGNBIT(input_number))
             UNITY_OUTPUT_CHAR_W('-');
         UnityPrint("0");
     }
