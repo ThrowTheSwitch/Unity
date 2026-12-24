@@ -1396,6 +1396,17 @@ def runner_test(test, runner, expected, test_defines, cmdline_args, features)
     end
   end
 
+  # Also skip parameterized tests if UNITY_SUPPORT_TEST_CASES is not defined —
+  # the TEST_CASE/TEST_RANGE/TEST_MATRIX macros are undefined without it and
+  # the testdata file will not compile.
+  if features && features.include?(:parameterized)
+    all_defines = normalize_defines($cfg[:defines][:test]) + normalize_defines($cfg.dig(:unity, :defines)) + (test_defines || [])
+    unless all_defines.any? { |d| d == 'UNITY_SUPPORT_TEST_CASES' || d.start_with?('UNITY_SUPPORT_TEST_CASES=') }
+      report("Skipping Parameterized Tests for this Target:IGNORE")
+      return true
+    end
+  end
+
   #compile objects
   obj_list = [
     compile(runner, test_defines),

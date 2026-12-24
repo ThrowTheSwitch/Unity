@@ -327,6 +327,17 @@ module RakefileHelpers
         end
       end
 
+      # Also skip parameterized tests if UNITY_SUPPORT_TEST_CASES is not defined —
+      # the TEST_CASE/TEST_RANGE/TEST_MATRIX macros are undefined without it and
+      # the file will not compile.
+      if test.match(/parameterized/)
+        all_defines = normalize_defines($cfg[:defines][:test]) + normalize_defines($cfg.dig(:unity, :defines))
+        unless all_defines.any? { |d| d == 'UNITY_SUPPORT_TEST_CASES' || d.start_with?('UNITY_SUPPORT_TEST_CASES=') }
+          report("Skipping Parameterized Tests for this Target:IGNORE")
+          next
+        end
+      end
+
       report "\nRunning Tests in #{test}"
       obj_list = []
       test_defines = [
