@@ -157,6 +157,21 @@
   #endif /* UINTPTR_MAX */
 #endif
 
+/* Determine the size of size_t, if not already specified. */
+#ifndef UNITY_SIZE_T_WIDTH
+  #ifdef SIZE_MAX
+    #if (SIZE_MAX <= 0xFFFF)
+      #define UNITY_SIZE_T_WIDTH (16)
+    #elif (SIZE_MAX <= 0xFFFFFFFF)
+      #define UNITY_SIZE_T_WIDTH (32)
+    #else
+      #define UNITY_SIZE_T_WIDTH (64)
+    #endif
+  #else /* Set to default */
+    #define UNITY_SIZE_T_WIDTH UNITY_POINTER_WIDTH
+  #endif /* SIZE_MAX */
+#endif
+
 /*-------------------------------------------------------
  * Int Support (Define types based on detected sizes)
  *-------------------------------------------------------*/
@@ -1268,6 +1283,21 @@ int UnityTestMatches(void);
 #define UNITY_TEST_ASSERT_INT64_ARRAY_WITHIN(delta, expected, actual, num_elements, line, message)   UNITY_TEST_FAIL((UNITY_LINE_TYPE)(line), UnityStrErr64)
 #define UNITY_TEST_ASSERT_UINT64_ARRAY_WITHIN(delta, expected, actual, num_elements, line, message)  UNITY_TEST_FAIL((UNITY_LINE_TYPE)(line), UnityStrErr64)
 #define UNITY_TEST_ASSERT_HEX64_ARRAY_WITHIN(delta, expected, actual, num_elements, line, message)   UNITY_TEST_FAIL((UNITY_LINE_TYPE)(line), UnityStrErr64)
+#endif
+
+/* Arrays of size_t must be walked using the width of size_t, not the width of int */
+#if (UNITY_SIZE_T_WIDTH == 16)
+#define UNITY_TEST_ASSERT_SIZE_T_ARRAY_WITHIN(delta, expected, actual, num_elements, line, message)  UNITY_TEST_ASSERT_UINT16_ARRAY_WITHIN((delta), (expected), (actual), (num_elements), line, message)
+#define UNITY_TEST_ASSERT_EQUAL_SIZE_T_ARRAY(expected, actual, num_elements, line, message)          UNITY_TEST_ASSERT_EQUAL_UINT16_ARRAY((expected), (actual), (num_elements), line, message)
+#define UNITY_TEST_ASSERT_EACH_EQUAL_SIZE_T(expected, actual, num_elements, line, message)           UNITY_TEST_ASSERT_EACH_EQUAL_UINT16((expected), (actual), (num_elements), line, message)
+#elif (UNITY_SIZE_T_WIDTH == 32)
+#define UNITY_TEST_ASSERT_SIZE_T_ARRAY_WITHIN(delta, expected, actual, num_elements, line, message)  UNITY_TEST_ASSERT_UINT32_ARRAY_WITHIN((delta), (expected), (actual), (num_elements), line, message)
+#define UNITY_TEST_ASSERT_EQUAL_SIZE_T_ARRAY(expected, actual, num_elements, line, message)          UNITY_TEST_ASSERT_EQUAL_UINT32_ARRAY((expected), (actual), (num_elements), line, message)
+#define UNITY_TEST_ASSERT_EACH_EQUAL_SIZE_T(expected, actual, num_elements, line, message)           UNITY_TEST_ASSERT_EACH_EQUAL_UINT32((expected), (actual), (num_elements), line, message)
+#else
+#define UNITY_TEST_ASSERT_SIZE_T_ARRAY_WITHIN(delta, expected, actual, num_elements, line, message)  UNITY_TEST_ASSERT_UINT64_ARRAY_WITHIN((delta), (expected), (actual), (num_elements), line, message)
+#define UNITY_TEST_ASSERT_EQUAL_SIZE_T_ARRAY(expected, actual, num_elements, line, message)          UNITY_TEST_ASSERT_EQUAL_UINT64_ARRAY((expected), (actual), (num_elements), line, message)
+#define UNITY_TEST_ASSERT_EACH_EQUAL_SIZE_T(expected, actual, num_elements, line, message)           UNITY_TEST_ASSERT_EACH_EQUAL_UINT64((expected), (actual), (num_elements), line, message)
 #endif
 
 #ifdef UNITY_EXCLUDE_FLOAT
