@@ -2793,9 +2793,14 @@ static int UnityStringArgumentMatches(const char* str)
     ptr1 = str;
     while (ptr1[0] != 0)
     {
-        if ((ptr1[0] == '"') || (ptr1[0] == '\''))
+        while ((ptr1[0] == '"') || (ptr1[0] == '\''))
         {
             ptr1++;
+        }
+
+        if (ptr1[0] == 0)
+        {
+            break;
         }
 
         /* look for the start of the next partial */

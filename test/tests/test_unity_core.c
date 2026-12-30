@@ -368,3 +368,44 @@ void testThatDetailsCanBeHandleSingleDetailClearingTwoDetails(void)
     VERIFY_FAILS_END
 #endif
 }
+
+void testUnityTestMatchesHandlesQuoteOnlyFilters(void)
+{
+#ifdef UNITY_USE_COMMAND_LINE_ARGS
+    char quote_only[2] = {'"', '\0'};
+    char empty_quotes[3] = {'"', '"', '\0'};
+    char single_quote[2] = {'\'', '\0'};
+    char quoted_name[12] = {'"', 't', 'e', 's', 't', '_', 'd', 'u', 'm', 'm', '"', '\0'};
+    char* argv_q1[] = {"prog", "-f", quote_only};
+    char* argv_q2[] = {"prog", "-f", empty_quotes};
+    char* argv_q3[] = {"prog", "-f", single_quote};
+    char* argv_ok[] = {"prog", "-f", quoted_name};
+    const char* saved_file = Unity.TestFile;
+    const char* saved_name = Unity.CurrentTestName;
+
+    Unity.TestFile = "test_dummy.c";
+    Unity.CurrentTestName = "test_dummy";
+
+    TEST_ASSERT_EQUAL_INT(0, UnityParseOptions(3, argv_q1));
+    TEST_ASSERT_EQUAL_INT(0, UnityTestMatches());
+
+    TEST_ASSERT_EQUAL_INT(0, UnityParseOptions(3, argv_q2));
+    TEST_ASSERT_EQUAL_INT(0, UnityTestMatches());
+
+    TEST_ASSERT_EQUAL_INT(0, UnityParseOptions(3, argv_q3));
+    TEST_ASSERT_EQUAL_INT(0, UnityTestMatches());
+
+    TEST_ASSERT_EQUAL_INT(0, UnityParseOptions(3, argv_ok));
+    TEST_ASSERT_EQUAL_INT(1, UnityTestMatches());
+
+    /* Restore default (no filter) */
+    {
+        char* argv_reset[] = {"prog"};
+        UnityParseOptions(1, argv_reset);
+    }
+    Unity.TestFile = saved_file;
+    Unity.CurrentTestName = saved_name;
+#else
+    TEST_IGNORE_MESSAGE("Enable UNITY_USE_COMMAND_LINE_ARGS to Run This Test");
+#endif
+}

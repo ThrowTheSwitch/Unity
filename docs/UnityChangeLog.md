@@ -25,6 +25,7 @@ Significant Bugfixes:
   - Test name filters (`-f`, `-n`, `-x`) no longer split at a comma inside parentheses, so parameterized tests like `test_first(0,0)` can be selected (#779) @jadhavgaurav
   - Fix bug when not using `UNITY_EXCLUDE_FLOAT_PRINT` with float or double `NOT_WITHIN`, `NOT_EQUAL` or greater/less assertions @foxredlabs
   - Fix repeated or incomplete diagnostics for TEST_ASSERT_NOT_EQUAL_STRING. @cao-hai-123
+  - Test name filters (`-f`, `-n`, `-x`) no longer read past the end of a filter that is only quote characters. @r3wretrhy
 
 ### Unity 2.7.0 (July 2026)
 
