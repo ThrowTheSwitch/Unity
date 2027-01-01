@@ -19,4 +19,3 @@ with open(sys.argv[1], "r") as f:
             version.append(m.group(1))
 
 print(".".join(version))
-

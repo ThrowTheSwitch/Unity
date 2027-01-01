@@ -485,7 +485,7 @@ _Example:_
 #### `UNITY_INCLUDE_EXEC_TIME`
 
 Define this to measure and report execution time for each test in the suite. When enabled, Unity will do
-it's best to automatically find a way to determine the time in milliseconds. On most Windows, macos, or 
+it's best to automatically find a way to determine the time in milliseconds. On most Windows, macos, or
 Linux environments, this is automatic. If not, you can give Unity more information.
 
 On Unix and macOS, the default uses POSIX `clock_gettime(CLOCK_MONOTONIC)` when that clock is available.

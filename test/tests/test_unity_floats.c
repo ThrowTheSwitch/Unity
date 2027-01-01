@@ -1221,7 +1221,7 @@ void testFloatPrinting(void)
     TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");
 #else
     static const UNITY_FLOAT neg_zero = -0.0f;
-    
+
     TEST_ASSERT_EQUAL_PRINT_FLOATING("0",            0.0f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("4.99e-07",     0.000000499f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("0.1004695",    0.100469499f);
@@ -1235,10 +1235,10 @@ void testFloatPrinting(void)
     TEST_ASSERT_EQUAL_PRINT_FLOATING("9999999",      9999999.0f); /*Last full print integer*/
 
     if (UNITY_SIGNBIT(neg_zero)) {
-       TEST_ASSERT_EQUAL_PRINT_FLOATING("-0", neg_zero); 
+       TEST_ASSERT_EQUAL_PRINT_FLOATING("-0", neg_zero);
     }
     else  {
-       TEST_ASSERT_EQUAL_PRINT_FLOATING("0", neg_zero); 
+       TEST_ASSERT_EQUAL_PRINT_FLOATING("0", neg_zero);
     }
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-4.99e-07",     -0.000000499f);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("-0.1004695",    -0.100469499f);
@@ -1396,7 +1396,7 @@ UNITY_FUNCTION_ATTR(noreturn)
 #endif
 void testFloatPrintingRandomSamples(void)
 {
-#if !defined(UNITY_TEST_ALL_FLOATS_PRINT_OK) 
+#if !defined(UNITY_TEST_ALL_FLOATS_PRINT_OK)
     TEST_IGNORE_MESSAGE("Exhaustive Float Printing Tests Not Enabled");
 #elif !defined(USING_OUTPUT_SPY)
     TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");

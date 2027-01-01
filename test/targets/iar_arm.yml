@@ -7,11 +7,11 @@
 
 # This file provides a sample configuration for working with IAR's arm
 # toolchain, targetting native compilation, using mostly default settings,
-# with many warnings enabled for self-validation. It can be modified or 
+# with many warnings enabled for self-validation. It can be modified or
 # mixed to customize for your project needs.
 
-# Because IAR specifies things often with absolute paths, it is very likely 
-# that this file will need to be edited. The items which vary from target to 
+# Because IAR specifies things often with absolute paths, it is very likely
+# that this file will need to be edited. The items which vary from target to
 # target and host to host have been broken into this top iar_config section
 # for easy editing:
 
@@ -64,7 +64,7 @@
     - "-o ${2}"
   :test_fixture:
     :name: simulator
-    :executable: 
+    :executable:
     :arguments:
     - *armproc_file
     - *armsim_file

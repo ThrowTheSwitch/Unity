@@ -1220,7 +1220,7 @@ void testDoublePrinting(void)
     TEST_IGNORE_MESSAGE("No Spy Enabled for Print Formatting Tests");
 #else
     static const UNITY_DOUBLE neg_zero = -0.0;
-    
+
     TEST_ASSERT_EQUAL_PRINT_FLOATING("0",             0.0);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("4.99e-07",      0.000000499);
     TEST_ASSERT_EQUAL_PRINT_FLOATING("5.0000005e-07", 0.00000050000005);
@@ -1236,7 +1236,7 @@ void testDoublePrinting(void)
 
     if (UNITY_SIGNBIT(neg_zero)) {
       TEST_ASSERT_EQUAL_PRINT_FLOATING("-0", neg_zero);
-    } 
+    }
     else {
       TEST_ASSERT_EQUAL_PRINT_FLOATING("0", neg_zero);
     }

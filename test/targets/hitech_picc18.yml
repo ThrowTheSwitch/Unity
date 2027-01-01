@@ -7,7 +7,7 @@
 
 # This file provides a sample configuration for working with Hitech's PICC
 # toolchain, targetting native compilation, using mostly default settings,
-# with many warnings enabled for self-validation. It can be modified or 
+# with many warnings enabled for self-validation. It can be modified or
 # mixed to customize for your project needs.
 
 ---
