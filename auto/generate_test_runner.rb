@@ -571,26 +571,40 @@ class UnityTestRunnerGenerator
       end
     end
     output.puts
-    output.puts("  struct UnityRunTestParameters run_test_params_arr[#{count_tests(tests)}];")
-    output.puts
+    if @options[:shuffle_tests]
+      output.puts("  struct UnityRunTestParameters run_test_params_arr[#{count_tests(tests)}];")
+      output.puts
+    else
+      output.puts("  static const struct UnityRunTestParameters run_test_params_arr[#{count_tests(tests)}] =")
+      output.puts('  {')
+    end
     idx = 0
     tests.each do |test|
       if !@options[:use_param_tests] || test[:args].nil? || test[:args].empty?
-        output.puts("  run_test_params_arr[#{idx}].func = #{test[:test]};")
-        output.puts("  run_test_params_arr[#{idx}].name = \"#{test[:test]}\";")
-        output.puts("  run_test_params_arr[#{idx}].line_num = #{test[:line_number]};")
+        if @options[:shuffle_tests]
+          output.puts("  run_test_params_arr[#{idx}].func = #{test[:test]};")
+          output.puts("  run_test_params_arr[#{idx}].name = \"#{test[:test]}\";")
+          output.puts("  run_test_params_arr[#{idx}].line_num = #{test[:line_number]};")
+        else
+          output.puts("    { #{test[:test]}, \"#{test[:test]}\", #{test[:line_number]} },")
+        end
         idx += 1
       else
         test[:args].each.with_index(1) do |args, arg_idx|
           wrapper = "runner_args#{arg_idx}_#{test[:test]}"
           testname = "#{test[:test]}(#{args})".dump
-          output.puts("  run_test_params_arr[#{idx}].func = #{wrapper};")
-          output.puts("  run_test_params_arr[#{idx}].name = #{testname};")
-          output.puts("  run_test_params_arr[#{idx}].line_num = #{test[:line_number]};")
+          if @options[:shuffle_tests]
+            output.puts("  run_test_params_arr[#{idx}].func = #{wrapper};")
+            output.puts("  run_test_params_arr[#{idx}].name = #{testname};")
+            output.puts("  run_test_params_arr[#{idx}].line_num = #{test[:line_number]};")
+          else
+            output.puts("    { #{wrapper}, #{testname}, #{test[:line_number]} },")
+          end
           idx += 1
         end
       end
     end
+    output.puts('  };') unless @options[:shuffle_tests]
     output.puts
     if @options[:shuffle_tests]
       output.puts("  shuffleTests(run_test_params_arr, #{count_tests(tests)});")

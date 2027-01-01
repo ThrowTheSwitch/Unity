@@ -1564,6 +1564,49 @@ should 'FindTestsKeepsBracesInTestCaseArguments' do
   $generate_test_runner_tests += 1
 end
 
+should 'KeepTestTableOffTheStackWhenNotShuffling' do
+  test_file = 'testdata/testRunnerGenerator.c'
+  runner_name = OUT_FILE + 'TestTableNoShuffle_runner.c'
+  UnityTestRunnerGenerator.new({}).run(test_file, runner_name)
+  runner = File.read(runner_name)
+  test_count = UnityTestRunnerGenerator.new({}).find_tests(File.read(test_file)).length
+  const_table = runner.match(/^[ \t]*static const struct UnityRunTestParameters run_test_params_arr\[(\d+)\] =\n[ \t]*\{(.*?)^[ \t]*\};/m)
+  automatic_table = runner.match(/^[ \t]*struct UnityRunTestParameters run_test_params_arr\[/)
+  entries = const_table ? const_table[2].scan(/^[ \t]*\{ /).length : 0
+
+  if const_table && const_table[1].to_i == test_count && !automatic_table && entries == test_count
+    report 'Runner_KeepTestTableOffTheStackWhenNotShuffling:PASS'
+  else
+    report "  FAIL: const table #{!!const_table}, automatic table #{!!automatic_table}, #{entries} entries for #{test_count} tests"
+    report 'Runner_KeepTestTableOffTheStackWhenNotShuffling:FAIL'
+    $generate_test_runner_failures += 1
+  end
+  $generate_test_runner_tests += 1
+end
+
+should 'KeepTestTableWritableWhenShuffling' do
+  test_file = 'testdata/testRunnerGenerator.c'
+  runner_name = OUT_FILE + 'TestTableShuffle_runner.c'
+  UnityTestRunnerGenerator.new(shuffle_tests: true).run(test_file, runner_name)
+  runner = File.read(runner_name)
+  test_count = UnityTestRunnerGenerator.new({}).find_tests(File.read(test_file)).length
+  writable_table = runner.match(/^[ \t]*struct UnityRunTestParameters run_test_params_arr\[(\d+)\];$/)
+  const_table = runner.match(/^[ \t]*static const struct UnityRunTestParameters run_test_params_arr\[/)
+  assignments = %w[func name line_num].map do |field|
+    runner.scan(/^[ \t]*run_test_params_arr\[\d+\]\.#{field} = .*;$/).length
+  end
+  shuffled = runner.include?("  shuffleTests(run_test_params_arr, #{test_count});")
+
+  if writable_table && writable_table[1].to_i == test_count && !const_table && assignments.all? { |count| count == test_count } && shuffled
+    report 'Runner_KeepTestTableWritableWhenShuffling:PASS'
+  else
+    report "  FAIL: writable table #{!!writable_table}, const table #{!!const_table}, assignments #{assignments.inspect}, shuffle call #{shuffled}"
+    report 'Runner_KeepTestTableWritableWhenShuffling:FAIL'
+    $generate_test_runner_failures += 1
+  end
+  $generate_test_runner_tests += 1
+end
+
 RUNNER_TESTS.each do |testset|
   basename = File.basename(testset[:testfile], C_EXTENSION)
   testset_name = "Runner_#{basename}_#{testset[:name]}"
