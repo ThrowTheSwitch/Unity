@@ -157,6 +157,10 @@ Trying to include `float.h` on these platforms would result in an error. This le
 By default, Unity guesses that you will want single precision floating point support, but not double precision.
 It's easy to change either of these using the include and exclude options here.
 You may include neither, either, or both, as suits your needs.
+When using Unity as a Meson subproject, pass `-Dunity:support_double=true`
+and link to the subproject's `unity_dep` dependency. That dependency carries
+the same double-precision setting as the Unity library.
+
 For features that are enabled, the following floating point options also become available.
 
 _Example:_
