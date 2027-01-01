@@ -25,7 +25,7 @@ class UnityTestSummary:
         self.targets = 0
         self.root = None
         self.output = None
-        self.test_suites = dict()
+        self.test_suites = {}
 
     def run(self):
         # Clean up result file names
@@ -71,13 +71,13 @@ class UnityTestSummary:
             pp1 = tc_result_line | Optional(tc_summary_line | tc_end_line)
             pp1.ignore(blank_line | OneOrMore("-"))
 
-            result = list()
+            result = []
             for l in lines:
                 result.append((pp1.parseString(l)).asDict())
             # delete empty results
             result = filter(None, result)
 
-            tc_list = list()
+            tc_list = []
             for r in result:
                 if 'tc_line' in r:
                     tmp_tc_line = r['tc_line']

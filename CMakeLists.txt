@@ -14,7 +14,7 @@ cmake_minimum_required(VERSION 3.12)
 # Read src/unity.h file and get project version from it
 set(UNITY_HEADER "src/unity.h")
 
-file(STRINGS "${UNITY_HEADER}" UNITY_HEADER_CONTENT 
+file(STRINGS "${UNITY_HEADER}" UNITY_HEADER_CONTENT
     REGEX "^#define UNITY_VERSION_(MAJOR|MINOR|BUILD) +[0-9]+$"
 )
 
@@ -24,8 +24,8 @@ set(UNITY_HEADER_VERSION_BUILD 0)
 
 foreach(VERSION_LINE IN LISTS UNITY_HEADER_CONTENT)
     foreach(VERSION_PART MAJOR MINOR BUILD)
-        string(CONCAT REGEX_STRING "#define UNITY_VERSION_" 
-                                   "${VERSION_PART}" 
+        string(CONCAT REGEX_STRING "#define UNITY_VERSION_"
+                                   "${VERSION_PART}"
                                    " +([0-9]+)"
         )
 
@@ -100,7 +100,7 @@ target_compile_definitions(${PROJECT_NAME}
 )
 
 set_target_properties(${PROJECT_NAME}
-    PROPERTIES 
+    PROPERTIES
         C_STANDARD          11
         C_STANDARD_REQUIRED ON
         C_EXTENSIONS        OFF
@@ -115,7 +115,7 @@ target_compile_options(${PROJECT_NAME}
             -Wcast-align
             -Wcast-qual
             -Wconversion
-            -Wexit-time-destructors                            
+            -Wexit-time-destructors
             -Wglobal-constructors
             -Wmissing-noreturn
             -Wmissing-prototypes
@@ -127,7 +127,7 @@ target_compile_options(${PROJECT_NAME}
             -Wall
             $<$<VERSION_GREATER_EQUAL:$<C_COMPILER_VERSION>,8.0.0>:-Wextra-semi-stmt>
         >
-        
+
         # GCC
         $<$<C_COMPILER_ID:GNU>:
             -Waddress
@@ -157,7 +157,7 @@ target_compile_options(${PROJECT_NAME}
 
 write_basic_package_version_file(${PROJECT_NAME}ConfigVersion.cmake
     VERSION       ${PROJECT_VERSION}
-    COMPATIBILITY SameMajorVersion 
+    COMPATIBILITY SameMajorVersion
 )
 
 ## Target installation

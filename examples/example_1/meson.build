@@ -45,4 +45,3 @@ test2 = executable('test2',
 )
 
 test('test2', test2)
-

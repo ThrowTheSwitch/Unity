@@ -119,7 +119,7 @@ task :config, :config_file do |t, args|
   $unity_test_config_file = args[:config_file]
 end
 
-task :config_toolchain do 
+task :config_toolchain do
   configure_toolchain($unity_test_config_file)
 end
 

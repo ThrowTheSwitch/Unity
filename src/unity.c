@@ -1921,7 +1921,7 @@ void UnityAssertNotEqualString(const char* expected,
                                const UNITY_LINE_TYPE lineNumber)
 {
     UNITY_UINT32 i;
-    
+
     RETURN_IF_FAIL_OR_IGNORE;
 
     /* If both pointers are null or same pointer, they are equal (FAIL) */
@@ -2011,7 +2011,7 @@ void UnityAssertNotEqualStringLen(const char* expected,
         {
             UnityPrint(" Expected strings to be different");
         }
-        
+
         UNITY_FAIL_AND_BAIL;
     }
 }
@@ -2612,7 +2612,7 @@ void UnityPopDetail(UNITY_DETAIL_LABEL_TYPE label, UNITY_DETAIL_VALUE_TYPE value
         UnityPrint(UnityStrErrDetailStackPop);
         UnityAddMsgIfSpecified(NULL);
         UNITY_FAIL_AND_BAIL;
-    }   
+    }
     Unity.CurrentDetailStackSize--;
 }
 #endif

@@ -371,7 +371,7 @@ module RakefileHelpers
 
       # Execute unit test
       output = runtest(test_base)
-      
+
       # This is a list of all non-string valid outputs
       # (in order) this is the following options:
       #     valid binary representations
@@ -455,7 +455,7 @@ module RakefileHelpers
 
   def run_examples()
     total_tests = total_ignored = 0
-    
+
     # If we're set up to use gcc, the makefiles should work too. otherwise, just run example 3
     examples = if $cfg_file_base.nil? || ($cfg_file_base =~ /gcc/)
       {

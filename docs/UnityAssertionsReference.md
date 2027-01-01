@@ -57,10 +57,10 @@ test code separate from your source code.
 
 At their core, assertions are an establishment of truth - boolean truth. Was this
 thing equal to that thing? Does that code doohickey have such-and-such property
-or not? You get the idea. Assertions are executable code. Static analysis is a 
+or not? You get the idea. Assertions are executable code. Static analysis is a
 valuable approach to improving code quality, but it is not executing your code
-in the way an assertion can. A failing assertion stops execution and reports an 
-error through some appropriate I/O channel (e.g. stdout, GUI, output file, 
+in the way an assertion can. A failing assertion stops execution and reports an
+error through some appropriate I/O channel (e.g. stdout, GUI, output file,
 blinky light).
 
 Fundamentally, for dynamic verification all you need is a single assertion
@@ -849,8 +849,8 @@ point value.
 
 So what happens when it’s zero? Zero - even more than other floating point
 values - can be represented many different ways. It doesn’t matter if you have
-0x20 or 0x263. It’s still zero, right? Luckily, if you subtract these 
-values from each other, they will always produce a difference of zero, which 
+0x20 or 0x263. It’s still zero, right? Luckily, if you subtract these
+values from each other, they will always produce a difference of zero, which
 will still fall between 0 plus or minus a delta of 0. So it still works!
 
 Double precision floating point numbers use a much smaller multiplier, again

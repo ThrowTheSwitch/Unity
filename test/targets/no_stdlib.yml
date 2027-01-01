@@ -5,7 +5,7 @@
 #   SPDX-License-Identifier: MIT
 # =========================================================================
 
-# This file is meant to be used with a toolchain specifying file. 
+# This file is meant to be used with a toolchain specifying file.
 # This adds common settings for dealing with platforms which don't include
 # a standard library (often embedded devices). Specific defines can be
 # overwritten if assumptions here are not correct.

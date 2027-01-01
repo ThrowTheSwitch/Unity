@@ -18,7 +18,7 @@ void test_bdd_logic_test(void) {
         {
             // Perform the login action
             bool whenExecuted = true;
-            
+
             THEN("we validate everything was worked")
             {
                 // Check the expected outcome
