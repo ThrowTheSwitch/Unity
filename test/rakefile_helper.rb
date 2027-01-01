@@ -159,12 +159,19 @@ module RakefileHelpers
       end
     end
 
-    # Build Command
-    return tackit(hash[:executable]) + squash('', args)
+    # Build Command — apply ${N} substitution to executable too (e.g. ceedling
+    # dumpconfig emits :test_fixture: :executable: '"${1}"' meaning "run arg 1")
+    executable = hash[:executable]
+    if executable.is_a?(String) && executable.include?('${')
+      executable = executable.gsub(/\$\{(\d+)\}/) { values[$1.to_i - 1] || '' }
+    end
+    return tackit(executable) + squash('', args)
   end
 
   def compile(file, defines = [])
-    out_file = File.join('build', File.basename(file, C_EXTENSION)) + ($cfg[:extension][:object] || '.o')
+    ext = $cfg.dig(:extension, :object) || '.o'
+    ext = ext.first if ext.is_a?(Array)
+    out_file = File.join('build', File.basename(file, C_EXTENSION)) + ext
     cmd_str = build_command_string( $cfg[:tools][:test_compiler], [ file, out_file ], defines )
     execute(cmd_str)
     out_file
